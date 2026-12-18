@@ -17,7 +17,7 @@ refs:
   - ./draft-agent-config.md
 ---
 
-**Precedence:** this file sits under `AI_INSTRUCTIONS.md`. If anything here conflicts with `AI_INSTRUCTIONS.md`, that file wins — same rule as every other file in `PROJECT_STATE.md`'s Instruction File Index.
+**Precedence:** this file sits under `AI_INSTRUCTIONS.md`. If anything here conflicts with `AI_INSTRUCTIONS.md`, that file wins — same rule as every other file listed in `_ai-context/CONTEXT.md`.
 
 Single canonical copy — no working-copy mirror exists or should exist anywhere else. If a second copy of this file ever turns up somewhere, that copy is stale by construction; this file, in `_ai-context/`, is authoritative.
 
@@ -56,7 +56,7 @@ or
 stage: proposal
 ```
 
-(`stage: review` is also in use, by extension — the response to a proposal.)
+(`stage: review` is also in use, by extension — the response to a proposal. So is `stage: decision`, for a message that relays a decision Cameron has made; it records the outcome and asks for no review. Added 2026-12-18, Cameron's decision.)
 
 This is a new field, forward-only from this guide's ratification — same pattern as `role:`/`wrapper:`/`identity:` (Open Decision #58) and `thread_number:`/`subgroup:`/`note:` (Open Decision #57). Do not infer a default when the field is missing on an older file; only files written after this guide exists are expected to carry it.
 
@@ -106,14 +106,34 @@ This isn't a new mechanism — it's making an existing one explicit for a cold r
 
 Do **not** read the `_messages/` backlog front to back to infer how this works. That's the exact problem this guide exists to replace. Read, in this order:
 
-1. `ONBOARDING.md` — once, on first contact with the project.
+1. `AGENTS.md` — the entry file: who you are, where to go. (Before 2026-12-18 this was `ONBOARDING.md`, now a pointer to it.)
 2. `AI_INSTRUCTIONS.md` — canonical rules, role definitions, the RCT framework. Authoritative on intent.
 3. **This guide** — how to actually participate in a message exchange: propose, review, mark discussion vs. proposal, resolve disagreement.
-4. Your own role-specific derivative file, if you're filling a defined role — `CLAUDE.md` for Claude Code / Publish Agent, `draft-agent-config.md` plus `AI-Working/Protocols/cowork-conventions.md` for Draft Agent. Skip this step if you're only observing or reading along, not filling a role.
-5. `PROJECT_STATE.md` — current state: active branch, page inventory, open decisions, capability baseline, the full instruction file index. Read in full once, then re-read at the start of every session per its own instruction.
+4. Your own role-specific file, if you're filling a defined role — `_ai-context/session/01-start.md` for the Publish Agent, `draft-agent-config.md` plus `AI-Working/Protocols/cowork-conventions.md` for Draft Agent. Skip this step if you're only observing or reading along, not filling a role.
+5. `PROJECT_STATE.md` — current state: active branch, next IDs, open decisions, who fills each role. Read in full once, then re-read at the start of every session per its own instruction.
 6. `_messages/index.md` — a thread-grouped map of the archived record. Use it as a table of contents to pull up a specific thread's history when a specific topic needs it. This is navigation, not a reading assignment — you are not expected to read all 500+ entries before participating.
 
-If something in a live exchange genuinely depends on history not covered by the above, ask directly rather than guessing from partial context — same rule `AI_INSTRUCTIONS.md` §7 already gives for a non-Claude tool joining this project.
+If something in a live exchange genuinely depends on history not covered by the above, ask directly rather than guessing from partial context — same rule `AGENTS.md` ("Claude was here", formerly `AI_INSTRUCTIONS.md` §7) already gives for a non-Claude tool joining this project.
+
+## 8. Check-and-balance
+
+*Added 2026-12-18 (ICM restructure, Open Decision #68), drafted by Cowork: check-and-balance governs both roles but was written down only on the Draft side.*
+
+For any non-trivial technical implementation — CSS, JavaScript, Jekyll configuration, layout files — neither agent solves it alone and hands the other a finished solution to implement.
+
+1. Give both the Draft Agent and the Publish Agent the same problem description — no solution hints
+2. Each generates a solution independently
+3. Cameron passes the Publish Agent's solution to the Draft Agent for review
+4. Cameron passes the Draft Agent's solution to the Publish Agent for review
+5. Cameron decides which to implement, or takes a hybrid
+
+Do not lead the other agent with your own solution first — that defeats the purpose of an independent second opinion.
+
+**Why:** Cameron is not technical enough to verify solutions independently. Independent parallel generation catches blind spots.
+
+**When to apply:** Any technical implementation that touches `main.css`, `theme.js`, `_layouts/default.html`, Jekyll config, or anything where a mistake would break the live site.
+
+This extends to structural/architecture changes too — new collections, folder patterns, config, instruction-file changes — as distinct from straightforward bug fixes. There the process is the lifecycle above: propose → independent review → consensus → Cameron decides. Neither agent hands the other an execution-ready directive before that consensus exists.
 
 ## Still open, not resolved by this doc
 

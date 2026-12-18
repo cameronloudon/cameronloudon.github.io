@@ -63,6 +63,12 @@ description: One sentence description for SEO.
 | `permalink` | Yes | Always include. Always end with `/` |
 | `description` | Recommended | Used for SEO meta description |
 
+Files without frontmatter are served as static files — CSS will not apply.
+
+**`_skills/` has no default layout** set in `_config.yml`. Every new skills entry must declare `layout:` explicitly in its frontmatter. Omitting it will cause the page to silently fail to render as a collection page.
+
+**About section** — three sub-pages: `about/about.html` → `/about/` (overview, who Cameron is in his own framing); `about/work-history.html` → `/about/work-history/` (career timeline); `about/skills.html` → `/about/skills/` (honest skill files, no progress bars). Content direction: `_ai-context/work-history-reference.md`.
+
 ### Where files live
 
 | Content type | Folder | Example permalink |

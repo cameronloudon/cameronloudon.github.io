@@ -1,5 +1,6 @@
 <#
-Regenerates PROJECT_STATE.md's "_session-logs/ collection" table from the
+Regenerates the "_session-logs/ collection" table (in _ai-context/page-inventory.md
+since 2026-12-18, Open Decision #68; PROJECT_STATE.md before that) from the
 real files on disk in _session-logs/, replacing the content between two
 marker comments in place. The table has no other source of truth - every
 row is just "does this file exist," which is exactly the kind of fact a
@@ -63,7 +64,7 @@ $beginIdx = $content.IndexOf($beginMarker)
 $endIdx = $content.IndexOf($endMarker)
 
 if ($beginIdx -eq -1 -or $endIdx -eq -1) {
-    Write-Error "Markers not found in PROJECT_STATE.md - expected both:`n$beginMarker`n$endMarker`nRefusing to guess where the table belongs."
+    Write-Error "Markers not found in $ProjectStatePath - expected both:`n$beginMarker`n$endMarker`nRefusing to guess where the table belongs."
     exit 1
 }
 if ($endIdx -lt $beginIdx) {
@@ -81,5 +82,5 @@ $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
 Write-Output "Session-log files found on disk: $($files.Count)"
 Write-Output "Table rows written: $($files.Count)"
-Write-Output "PROJECT_STATE.md updated: $ProjectStatePath"
+Write-Output "Updated: $ProjectStatePath"
 exit 0

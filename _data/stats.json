@@ -1,9 +1,9 @@
 ﻿{
-    "generated_at":  "2026-08-19T16:06:15+10:00",
-    "sessions_logged":  89,
+    "generated_at":  "2026-12-18T15:48:18+10:00",
+    "sessions_logged":  90,
     "articles_published":  16,
     "messages_archived":  637,
-    "open_decisions":  3,
+    "open_decisions":  4,
     "discussion_threads":  34,
     "tooling_scripts":  14,
     "independent_reviews":  1,
@@ -20,6 +20,10 @@
                        {
                            "decision":  "#66",
                            "text":  "A new AI tool joined the project, took one look at how much has to be re-read every single session, and proposed streamlining it. The first round of fixes — cleaning up duplicated content, automating the tedious parts of closing a session — is built and working; deciding how much further to take it is still open."
+                       },
+                       {
+                           "decision":  "#68",
+                           "text":  "The project\u0027s instruction files have been reorganised so any AI, including one running on Cameron\u0027s own computer, can find its way in from one short entry file, reading about a fifth of what it used to. A local model passed the walk test in both roles. What\u0027s left is updating a few pointers outside the site and testing one fix to how drafts are checked."
                        }
                    ],
     "recent_catches":  [
@@ -84,6 +88,12 @@
                            },
                            {
                                "date":  "2026-08-19",
+                               "count":  637,
+                               "commit":  null,
+                               "note":  null
+                           },
+                           {
+                               "date":  "2026-12-18",
                                "count":  637,
                                "commit":  null,
                                "note":  null

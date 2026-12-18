@@ -56,6 +56,19 @@ if (Test-Path $archive) {
             $buffer = [System.Text.StringBuilder]::new()
             continue
         }
+        # Any other '## ' heading ends the current decision's block. Added
+        # 2026-12-18 (ICM restructure, Open Decision #68): the archive gained
+        # an appendix after the last decision, holding verbatim copies of
+        # all 64 closed rows. Without this, that appendix was read as part of
+        # the last decision's block (#67), so a term matching any closed row
+        # was reported as shared with #67. Reproduced with a fixture row
+        # before this fix; the fixture reports nothing after it.
+        if ($aline -match "^## ") {
+            if ($currentNum) { $archiveBlocks[$currentNum] = $buffer.ToString() }
+            $currentNum = $null
+            $buffer = [System.Text.StringBuilder]::new()
+            continue
+        }
         if ($currentNum) { [void]$buffer.AppendLine($aline) }
     }
     if ($currentNum) { $archiveBlocks[$currentNum] = $buffer.ToString() }
