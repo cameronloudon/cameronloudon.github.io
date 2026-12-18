@@ -52,12 +52,15 @@ Usage:
 param(
     [Parameter(Mandatory=$true)][ValidateSet("Pre","Post")][string]$Phase,
     [string]$SessionLogFile,
-    [int]$CloseoutThreshold = 5,
+    # 1 since 2026-12-18 (ICM restructure, Open Decision #68): PROJECT_STATE.md keeps only the latest close-out.
+    [int]$CloseoutThreshold = 1,
     [string]$RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 )
 
 $ScriptDir = $PSScriptRoot
 $ProjectStatePath = Join-Path $RepoRoot "PROJECT_STATE.md"
+# The session-log table moved to page-inventory.md on 2026-12-18 (Open Decision #68).
+$InventoryPath = Join-Path $ScriptDir "page-inventory.md"
 $ArchivePath = Join-Path $ScriptDir "session-closeout-archive.md"
 $SessionLogsPath = Join-Path $RepoRoot "_session-logs"
 
@@ -93,7 +96,7 @@ if ($Phase -eq "Pre") {
 
     Write-Output "=== Remaining before Phase Post ==="
     Write-Output "1. Update PROJECT_STATE.md: Last updated, Updated by, increment NEXT_SESSION_LOG_ID."
-    Write-Output "2. Update Open Decisions/page inventory as needed. For each Open Decision touched, run:"
+    Write-Output "2. Update Open Decisions (closed rows go to decisions-archive.md; new ones take NEXT_DECISION_NUMBER) and page-inventory.md as needed. For each Open Decision touched, run:"
     Write-Output "     .\cascade-check.ps1 -DecisionNumber N"
     Write-Output "3. Write the session log to _session-logs\, using the ID read BEFORE incrementing."
     Write-Output "4. Then run: .\session-close.ps1 -Phase Post -SessionLogFile <the log you just wrote>"
@@ -118,7 +121,7 @@ if ($Phase -eq "Post") {
     Write-Output ""
 
     Run-Step -Name "generate-session-log-table.ps1" -Mandatory $true -Block {
-        & (Join-Path $ScriptDir "generate-session-log-table.ps1") -ProjectStatePath $ProjectStatePath -SessionLogsPath $SessionLogsPath
+        & (Join-Path $ScriptDir "generate-session-log-table.ps1") -ProjectStatePath $InventoryPath -SessionLogsPath $SessionLogsPath
     }
 
     Run-Step -Name "generate-closeout-trim.ps1 (threshold $CloseoutThreshold)" -Mandatory $true -Block {
@@ -133,7 +136,7 @@ if ($Phase -eq "Post") {
     Write-Output "1. If content was published this session, confirm rct-validation-checklist.md was run."
     Write-Output "2. Sync check: if CLAUDE.md/AI_INSTRUCTIONS.md conventions changed, flag it to Cameron."
     Write-Output "3. Self-check pass on this session's own claims (Open Decision #63) - not scriptable, this is a judgment step."
-    Write-Output "4. Commit PROJECT_STATE.md, the session log, session-closeout-archive.md (if touched), and _data/stats.json/_ai-context/stats-history.json. Push."
+    Write-Output "4. Commit PROJECT_STATE.md, page-inventory.md, the session log, session-closeout-archive.md (if touched), and _data/stats.json/_ai-context/stats-history.json. Push."
     Write-Output "5. Say: 'Session-X finalised - ready for the PR.' Only this message clears Cameron to create the PR."
     Write-Output ""
     Write-Output "Mechanical steps above are done. Everything in this section is still a human/judgment step - this runner does not do them."

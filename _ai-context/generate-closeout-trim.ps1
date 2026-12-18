@@ -121,6 +121,14 @@ foreach ($m in $trim) {
     $newPsContent = $newPsContent.Remove($idx, $lineWithBlank.Length)
 }
 
+# Keep exactly one marker note in PROJECT_STATE.md. Added 2026-12-18 (ICM
+# restructure, Open Decision #68): PROJECT_STATE.md now keeps only the latest
+# close-out (session-close.ps1 runs this with -Threshold 1), so a trim happens
+# at nearly every close. Without this, one marker line would pile up per
+# session, recreating the growth this script exists to stop. Each older
+# marker's fact is already recorded in the archive's own trim note.
+$newPsContent = [regex]::Replace($newPsContent, '(?m)^\*\*Trimmed \d{4}-\d{2}-\d{2}\*\* \(`?generate-closeout-trim\.ps1`?[^\n]*\n\n', '')
+
 $psMarkerNote = "**Trimmed $today** (`generate-closeout-trim.ps1`, threshold $Threshold): session-$lowestTrimmed through session-$highestTrimmed close-out paragraphs moved to `_ai-context/session-closeout-archive.md`. This field advances past them now.`n`n"
 $lastKeptLine = ($keep | Sort-Object { [int]$_.Groups[2].Value } -Descending | Select-Object -First 1).Groups[1].Value
 $insertAfter = $lastKeptLine + "`n`n"

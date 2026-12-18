@@ -103,83 +103,64 @@ if (-not $actualBranch) {
 }
 
 # ------------------------------------------------------------------
-# CHECK 2 -- Session-log enumerated list vs actual files in _session-logs/
+# CHECK 2 -- NEXT_DECISION_NUMBER is ahead of every decision ever used
 # ------------------------------------------------------------------
-Write-Host "`n=== Check 2: Session-log enumerated list vs disk ===" -ForegroundColor Cyan
+# Replaced 2026-12-18 (ICM restructure, Open Decision #68). The old Check 2
+# compared a hand-typed sentence listing every session log against disk.
+# That sentence was removed: the session-log table in
+# _ai-context/page-inventory.md is generated from disk and is already
+# compared against disk by Check 3, so the old check had nothing left to
+# check. Once closed rows left PROJECT_STATE.md's table, the next decision
+# number could no longer be read off the table, so PROJECT_STATE.md gained
+# NEXT_DECISION_NUMBER. This check guards it: it must be greater than
+# every number in the open table and every "## Decision #N" archive entry,
+# or two decisions could end up sharing a number.
+Write-Host "`n=== Check 2: NEXT_DECISION_NUMBER vs decisions in use ===" -ForegroundColor Cyan
 
-# Captures everything between "existing session logs are:" and the first
-# period that is itself followed by a line break -- i.e. the actual end
-# of that sentence, not just any period. The original version stopped at
-# the first literal period anywhere, which breaks across a line wrap
-# ('.' excludes newlines without singleline mode, and this sentence is
-# already long enough that wrapping is a real future possibility) --
-# caught in review (Cowork). A first attempt at fixing that by matching
-# to the next blank line instead was itself wrong, caught in this
-# script's own second test run: the very next line in the real file is
-# an unrelated "Note:" sentence with no blank line separating it, so
-# that version pulled a session ID mentioned in that note (as an
-# explicitly-known non-existent log) into the "listed" set as a false
-# positive. Terminating on period-then-newline avoids both failure
-# modes without assuming a blank-line paragraph break exists.
-$listSentenceMatch = [regex]::Match($stateText, '(?s)existing session logs are:(.*?)\.\s*\r?\n')
-$listedSessionLogs = @()
-if ($listSentenceMatch.Success) {
-    $listedSessionLogs = @([regex]::Matches($listSentenceMatch.Groups[1].Value, '`(session-\d{4}-\d{2}-\d{2}-\d{3})`') |
-        ForEach-Object { $_.Groups[1].Value })
-}
-
-$sessionLogsDir = Join-Path $RepoRoot "_session-logs"
-$actualSessionLogs = @()
-if (Test-Path $sessionLogsDir) {
-    # Wrapped in @() to force array context -- without it, PowerShell 5.1
-    # unwraps a single-item result to a bare object, and .Count on that
-    # returns $null rather than 1. Same bug family as cascade-check.ps1's
-    # historical $Matches-clobbering bug and the identity-backfill
-    # script's .Count bug (Open Decision #54, #58); flagged in review as
-    # present here too, though only affecting the cosmetic "OK" count
-    # display, not the comparison logic itself.
-    $actualSessionLogs = @(Get-ChildItem $sessionLogsDir -Filter "session-*.md" |
-        ForEach-Object { $_.BaseName })
-}
-
-$onDiskNotListed = $actualSessionLogs | Where-Object { $listedSessionLogs -notcontains $_ }
-$listedNotOnDisk = $listedSessionLogs | Where-Object { $actualSessionLogs -notcontains $_ }
-
-if ($onDiskNotListed) {
-    foreach ($f in $onDiskNotListed) {
-        Add-Finding "Session log '$f' exists in _session-logs/ but is NOT in PROJECT_STATE.md's enumerated list."
+$nextDecisionMatch = [regex]::Match($stateText, 'NEXT_DECISION_NUMBER:\s*(\d+)')
+$check2Archive = Join-Path $RepoRoot "_ai-context\decisions-archive.md"
+if (-not $nextDecisionMatch.Success) {
+    Add-Finding "Could not find 'NEXT_DECISION_NUMBER: N' in PROJECT_STATE.md -- check the Next Session Log ID section hasn't changed."
+} elseif (-not (Test-Path $check2Archive)) {
+    Add-Finding "decisions-archive.md not found at $check2Archive -- cannot verify Check 2."
+} else {
+    $nextDecision = [int]$nextDecisionMatch.Groups[1].Value
+    $check2ArchiveText = Get-Content $check2Archive -Raw -Encoding UTF8
+    # Wrapped in @() so a single match still gives an array (PowerShell 5.1
+    # unwraps single results; see Check 3's comments for the same bug family).
+    $usedNums = @(@([regex]::Matches($stateText, '(?m)^\|\s*(\d+)\s*\|') | ForEach-Object { [int]$_.Groups[1].Value }) +
+                  @([regex]::Matches($check2ArchiveText, '(?m)^## Decision #(\d+)') | ForEach-Object { [int]$_.Groups[1].Value }))
+    if ($usedNums.Count -eq 0) {
+        Add-Finding "Found no decision numbers in PROJECT_STATE.md or decisions-archive.md -- the table or archive format has likely changed."
+    } else {
+        $highest = ($usedNums | Measure-Object -Maximum).Maximum
+        if ($nextDecision -le $highest) {
+            Add-Finding "NEXT_DECISION_NUMBER is $nextDecision but decision #$highest is already in use -- it must be at least $($highest + 1)."
+        } else {
+            Write-Host "  OK -- NEXT_DECISION_NUMBER ($nextDecision) is above the highest decision in use (#$highest)." -ForegroundColor Green
+        }
     }
-}
-if ($listedNotOnDisk) {
-    foreach ($f in $listedNotOnDisk) {
-        Add-Finding "PROJECT_STATE.md's enumerated list claims '$f' exists but no matching file was found in _session-logs/."
-    }
-}
-
-# Duplicate check -- the membership tests above only compare sets, so a
-# session ID listed twice in the enumerated sentence (a real documentation
-# error -- the sentence's own count word would then be wrong) would
-# otherwise pass silently. Disk-side duplicates are not checked: a
-# filesystem directory listing cannot contain the same filename twice.
-# This is the inverse of a drift class this project has already hit for
-# real (the _messages/ 8-vs-58 miscount, the fifty-seven-vs-fifty-eight
-# session-log count correction) -- flagged as a genuine, then-unbuilt gap
-# by cold review (Fable 5, Brief B).
-$listedDuplicates = @($listedSessionLogs | Group-Object | Where-Object { $_.Count -gt 1 })
-foreach ($d in $listedDuplicates) {
-    Add-Finding "Session log '$($d.Name)' is listed $($d.Count) times in PROJECT_STATE.md's enumerated list (should appear once)."
-}
-
-if (-not $onDiskNotListed -and -not $listedNotOnDisk -and -not $listedDuplicates -and $listSentenceMatch.Success) {
-    Write-Host "  OK -- enumerated list matches disk ($($actualSessionLogs.Count) files)." -ForegroundColor Green
-} elseif (-not $listSentenceMatch.Success) {
-    Add-Finding "Could not find the 'existing session logs are:' sentence in PROJECT_STATE.md -- check the section's wording hasn't changed."
 }
 
 # ------------------------------------------------------------------
 # CHECK 3 -- Page Inventory table sections vs actual files/folders
 # ------------------------------------------------------------------
 Write-Host "`n=== Check 3: Page Inventory tables vs disk ===" -ForegroundColor Cyan
+
+# The page inventory moved out of PROJECT_STATE.md into its own file on
+# 2026-12-18 (ICM restructure, Open Decision #68). Same tables, same
+# headings, read from the new home. Same encoding and unreadable-file
+# guards as PROJECT_STATE.md above.
+$InventoryPath = Join-Path $RepoRoot "_ai-context\page-inventory.md"
+if (-not (Test-Path $InventoryPath)) {
+    Write-Error "page-inventory.md not found at $InventoryPath"
+    exit 1
+}
+$inventoryText = (Get-Content $InventoryPath -Encoding UTF8) -join "`n"
+if ([string]::IsNullOrWhiteSpace($inventoryText)) {
+    Write-Error "page-inventory.md at $InventoryPath could not be read (empty or unreadable) -- check file permissions/locks."
+    exit 1
+}
 
 # Each entry: heading text to search for, relative folder to check, and a
 # Mode ("Table" or "Count"). _messages/ bundle added after independent
@@ -224,9 +205,9 @@ foreach ($section in $inventorySections) {
     # review (Fable 5, Brief B) as the one gap neither Cowork's review nor
     # this script's own end-boundary fix had covered.
     $headingPattern = "(?m)^" + [regex]::Escape($heading)
-    $afterHeading = ($stateText -split $headingPattern)[1]
+    $afterHeading = ($inventoryText -split $headingPattern)[1]
     if (-not $afterHeading) {
-        Add-Finding "Could not find section heading '$heading' in PROJECT_STATE.md -- check it hasn't been renamed."
+        Add-Finding "Could not find section heading '$heading' in page-inventory.md -- check it hasn't been renamed."
         continue
     }
     # Section runs until the next '### ' heading or a standalone '---' divider
@@ -302,7 +283,7 @@ foreach ($section in $inventorySections) {
     # follow-up cold review (Fable 5).
     $listedDuplicatesInSection = @($listedEntries | Group-Object | Where-Object { $_.Count -gt 1 })
     foreach ($d in $listedDuplicatesInSection) {
-        Add-Finding "'$heading' lists '$($d.Name)' $($d.Count) times in PROJECT_STATE.md's page inventory (should appear once)."
+        Add-Finding "'$heading' lists '$($d.Name)' $($d.Count) times in page-inventory.md (should appear once)."
     }
 
     if (-not (Test-Path $folder)) {
@@ -323,7 +304,7 @@ foreach ($section in $inventorySections) {
     $listedNotOnDisk = $listedEntries | Where-Object { $actualEntries -notcontains $_ }
 
     foreach ($f in $onDiskNotListed) {
-        Add-Finding "'$($section.Folder)/$f' exists on disk but is not listed under '$heading' in PROJECT_STATE.md's page inventory."
+        Add-Finding "'$($section.Folder)/$f' exists on disk but is not listed under '$heading' in page-inventory.md."
     }
     foreach ($f in $listedNotOnDisk) {
         Add-Finding "'$heading' lists '$f' but no matching file/folder was found on disk under '$($section.Folder)/'."
@@ -372,7 +353,7 @@ if (-not (Test-Path $archivePath)) {
 # ------------------------------------------------------------------
 Write-Host "`n=== Summary ===" -ForegroundColor Cyan
 if ($findings.Count -eq 0) {
-    Write-Host "No drift found. All checked claims in PROJECT_STATE.md match actual repo state." -ForegroundColor Green
+    Write-Host "No drift found. All checked claims in PROJECT_STATE.md and page-inventory.md match actual repo state." -ForegroundColor Green
 } else {
     Write-Host "$($findings.Count) finding(s):" -ForegroundColor Yellow
     $i = 1
