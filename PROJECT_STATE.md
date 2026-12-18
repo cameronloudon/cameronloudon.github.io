@@ -1,7 +1,7 @@
 # PROJECT_STATE.md
 
 **Last updated:** 2026-12-18
-**Updated by:** Claude Code (Publish Agent) — session-84 close: the ICM restructure (Open Decision #68) applied to the repo after its sandbox migration and walk tests. The latest session log is `_session-logs/session-2026-07-15-043.md` (session-84).
+**Updated by:** Claude Code (Publish Agent) — Phase 2 state correction on PR #109's merge: opens session-85. The latest session log is `_session-logs/session-2026-07-15-043.md` (session-84).
 
 Current state only. Read it every session; update it at every session close. If this file and any other file conflict on current state, this file wins.
 
@@ -9,7 +9,7 @@ Current state only. Read it every session; update it at every session close. If 
 
 ## Active Branch
 
-`session-84` — branched from `main` at `fd61969` (Merge pull request #108 from cameronloudon/session-83). Work: the ICM restructure of the agent-facing files (#68), closed out in `session-2026-07-15-043.md`; awaiting Cameron's PR and merge.
+`session-85` — branched from `main` at `837fbb6` (Merge pull request #109 from cameronloudon/session-84). No work started yet.
 Cameron merges to main. Do not commit directly to main.
 
 ---
