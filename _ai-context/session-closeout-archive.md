@@ -13,7 +13,7 @@ refs:
   - ../PROJECT_STATE.md
 ---
 
-**Last updated:** 2026-12-18
+**Last updated:** 2026-12-19
 **Purpose:** The full close-out narrative for every entry that used to sit under `PROJECT_STATE.md`'s "Next Session Log ID" heading, once it's no longer the *current* entry. `PROJECT_STATE.md` keeps only the live `NEXT_SESSION_LOG_ID` value, the most recent session's close-out paragraph, and the mechanically-checked "existing session logs are:" enumerated list — that list is read directly by `_ai-context/function-b-state-check.ps1`'s Check 2 and must stay in `PROJECT_STATE.md`, not here. Everything else in this file is moved verbatim, unedited, in the same order it appeared in `PROJECT_STATE.md`. Same reasoning and pattern as `decisions-archive.md`: this file's own content is not mandatory session-start reading, so it isn't in the file that's read at the start of every session.
 
 **Trimmed 2026-07-29**, following a general configuration/startup-file review that flagged `PROJECT_STATE.md`'s size and the repetitive, near-identical shape of these close-out paragraphs as the file's own version of the token-cost problem `decisions-archive.md` was built to solve for Open Decisions. Moved here: session-43 through session-62's close-out paragraphs, plus four older narrative entries describing the session-close handshake's own history (session-35's retroactive fix, session-38's recurrence and same-day resolution, session-41's third recurrence, and the 2026-07-26 session-log-count correction). Session-63's close-out stayed inline in `PROJECT_STATE.md` as the entry current at the time of this trim.
@@ -34,8 +34,11 @@ refs:
 
 **Trimmed 2026-12-18** (generate-closeout-trim.ps1, threshold 1): session-83 through session-83 close-out paragraphs moved here from PROJECT_STATE.md. Sessions 84 stayed inline as the 1 most recent at the time of this trim.
 
+**Trimmed 2026-12-19** (generate-closeout-trim.ps1, threshold 1): session-84 through session-84 close-out paragraphs moved here from PROJECT_STATE.md. Sessions 85 stayed inline as the 1 most recent at the time of this trim.
+
 ---
 
+**Session-84 close-out (2026-12-18):** `session-2026-07-15-043.md` written to cover session-84's work, the first session after the four-month gap. Same reserved-ID-vs-actual-date pattern: the ID was reserved at session-83's close-out on 2026-08-19, and the work ran 2026-12-18. This is the first close run under `_ai-context/session/03-close.md` and the new `session-close.ps1`. This field advances past it now.
 **Session-83 close-out (2026-08-19):** `session-2026-07-15-042.md` written to cover session-83's actual work — same reserved-ID-vs-actual-date pattern as its predecessors; the ID was reserved at session-82's close-out on 2026-08-16, and session-83's real work (the Marketing OS/Buzz design review, Phase 0/1 execution, and the messages backlog promotion) ran 2026-08-19. This field advances past it now.
 **Session-82 close-out (2026-08-16):** `session-2026-07-15-041.md` written to cover session-82's actual work — same reserved-ID-vs-actual-date pattern as its predecessors; the ID was reserved at session-81's close-out on 2026-08-16, and session-82's real work (building and publishing the Harness Racing retrospective) ran the same day. This field advances past it now.
 

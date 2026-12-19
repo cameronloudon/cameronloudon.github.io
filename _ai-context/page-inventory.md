@@ -172,6 +172,7 @@ Split from the single flat `now.html` page (Open Decision #22).
 | `session-2026-07-15-041.md` | Published |
 | `session-2026-07-15-042.md` | Published |
 | `session-2026-07-15-043.md` | Published |
+| `session-2026-07-15-044.md` | Published |
 <!-- END GENERATED: session-logs-table -->
 
 Rows for `002` through `007` were missing from this table despite the files existing on disk and being referenced in the close-out notes above — found 2026-07-24 while adding `008`'s own row; a gap in the session-close ritual itself (page-inventory update skipped, several sessions running), not a one-off. Added now rather than left for a future pass. **Recurred 2026-08-02 (session-72):** rows for `029`/`030` were also missing — same gap class, caught this time during the session-close checklist itself rather than a later general review. Added along with `031`'s own row in the same pass.
