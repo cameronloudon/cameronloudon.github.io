@@ -1,7 +1,7 @@
 # PROJECT_STATE.md
 
 **Last updated:** 2026-12-19
-**Updated by:** Claude Code (Publish Agent) — session-85 close. The latest session log is `_session-logs/session-2026-07-15-044.md` (session-85).
+**Updated by:** Claude Code (Publish Agent) — Phase 2 state correction on PR #110's merge: opens session-86. The latest session log is `_session-logs/session-2026-07-15-044.md` (session-85).
 
 Current state only. Read it every session; update it at every session close. If this file and any other file conflict on current state, this file wins.
 
@@ -9,7 +9,7 @@ Current state only. Read it every session; update it at every session close. If 
 
 ## Active Branch
 
-`session-85` — branched from `main` at `837fbb6` (Merge pull request #109 from cameronloudon/session-84). Closed out 2026-12-19, ready for its pull request.
+`session-86` — branched from `main` at `82af15e` (Merge pull request #110 from cameronloudon/session-85). No work started yet.
 Cameron merges to main. Do not commit directly to main.
 
 ---
