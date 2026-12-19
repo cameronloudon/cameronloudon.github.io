@@ -1,6 +1,6 @@
 ﻿{
-    "generated_at":  "2026-12-19T15:51:02+10:00",
-    "sessions_logged":  91,
+    "generated_at":  "2026-12-20T05:24:50+10:00",
+    "sessions_logged":  92,
     "articles_published":  17,
     "messages_archived":  680,
     "open_decisions":  4,
@@ -27,6 +27,11 @@
                        }
                    ],
     "recent_catches":  [
+                           {
+                               "date":  "2026-12-20",
+                               "session":  "2026-07-15-045",
+                               "description":  "the document describing how this whole system fits together had not been updated when the instruction files were reorganised, and it contained six older mistakes as well. One was a diagram of the Auditor\u0027s access that contradicted the Auditor\u0027s own charter."
+                           },
                            {
                                "date":  "2026-12-19",
                                "session":  "2026-07-15-044",
@@ -105,6 +110,12 @@
                            },
                            {
                                "date":  "2026-12-19",
+                               "count":  680,
+                               "commit":  null,
+                               "note":  null
+                           },
+                           {
+                               "date":  "2026-12-20",
                                "count":  680,
                                "commit":  null,
                                "note":  null

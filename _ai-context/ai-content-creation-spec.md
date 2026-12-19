@@ -3,8 +3,8 @@ type: reference
 title: "AI Content Creation Specification — cameronloudon.github.io"
 role: Publish
 wrapper: Claude Code
-identity: Sonnet 5
-generated: { by: Claude Code/Sonnet 5, at: 2026-07-31T12:16:31+10:00 }  # generated from wrapper:+identity:+commit-date - do not hand-edit
+identity: Opus 5.5
+generated: { by: Claude Code/Opus 5.5, at: 2026-12-20T05:24:11+10:00 }  # generated from wrapper:+identity:+commit-date - do not hand-edit
 aliases:
   - content creation spec
   - HTML authoring spec
@@ -12,7 +12,7 @@ aliases:
 refs:
   - ../AI_INSTRUCTIONS.md
   - ../CLAUDE.md
-  - ../ONBOARDING.md
+  - ../AGENTS.md
   - ../PROJECT_STATE.md
   - ./rct-session-primer.md
   - ./rct-validation-checklist.md
@@ -22,6 +22,7 @@ refs:
 
 **Version:** 1.2  
 **Created:** 20 May 2026  
+**Updated:** 2026-12-20 — §12 names `AGENTS.md` as the entry file, replacing `ONBOARDING.md` (now a pointer to it).  
 **Updated:** 2026-07-31 — stale-path correction pass: found by a cold-context audit checking whether this file's own onboarding path was actually sufficient for a new Publish Agent. Six references had gone stale since the root-separation migration (Open Decision #30) and the `_now:` folder-pattern migration (Open Decision #29), both of which happened after this file's own last substantive update: `approach.html` → `approach/approach.html`, `master-synthesis-prompt.html` → `master-synthesis-prompt/master-synthesis-prompt.html`, `signals.html` → `_signals/signals.html`, the "Now entry page" section's flat-file framing → folder pattern, its `_now/local-ai-stack.html` reference → `_now/building-a-local-ai-stack/local-ai-stack.html`, and its index-location claim ("`now.html` (repo root)") → `_now/now.html`. The §1 file-location table's "Standalone pages" row carried the same root-location error for `/now/` and was corrected alongside it.  
 **Updated:** 2026-06-21 — reconciliation pass: collab-note format, ideas folder pattern, reference files, checklist, CSS exception  
 **For:** Any AI system producing content for cameronloudon.com  
@@ -530,10 +531,11 @@ This is non-negotiable. Do not omit it. Do not minimise it. Do not suggest Camer
 
 | File | What it contains |
 |------|-----------------|
-| `ONBOARDING.md` | Entry point for any new AI — read first, once per onboarding |
+| `AGENTS.md` | Entry file for every agent — read first, every session |
 | `AI_INSTRUCTIONS.md` | Canonical AI-agnostic rules — roles, workflow, RCT, constraints |
 | `CLAUDE.md` | Claude Code specific — auto-loads for Claude Code sessions |
-| `PROJECT_STATE.md` | Current state — active branch, page inventory, open decisions |
+| `PROJECT_STATE.md` | Current state — active branch, next IDs, open decisions, who fills each role |
+| `_ai-context/page-inventory.md` | Every published page and collection entry, with status |
 | `_ai-context/rct-session-primer.md` | RCT framework, collab-note and session log formats |
 | `_ai-context/rct-validation-checklist.md` | Pre-publish checklist — run before every commit |
 | `_ai-context/single-ai-workflow.md` | Single-tool workflow — read if one AI is handling both Draft and Publish roles |
@@ -566,7 +568,7 @@ This is non-negotiable. Do not omit it. Do not minimise it. Do not suggest Camer
 <!-- generated from refs: - do not hand-edit -->
 - [[AI_INSTRUCTIONS]]
 - [[CLAUDE]]
-- [[ONBOARDING]]
+- [[AGENTS]]
 - [[PROJECT_STATE]]
 - [[rct-session-primer]]
 - [[rct-validation-checklist]]

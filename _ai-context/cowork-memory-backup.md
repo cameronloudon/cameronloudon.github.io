@@ -10,7 +10,7 @@ refs:
   - ./draft-agent-config.md
 ---
 
-**Last updated:** 2026-12-18
+**Last updated:** 2026-12-20
 **Purpose:** Plain-language export of Cowork's memory context. Readable by any AI taking over the Draft Agent role. Not a memory-format file — do not import as memory.
 **Product name:** Cowork is now part of the Claude desktop app; the project keeps calling it Cowork (2026-12-18).
 
@@ -41,7 +41,7 @@ Learned 2026-07-05: for repo structure changes (new collections, folder patterns
 
 This section deliberately contains no dated facts. Two prior versions of this file each held a "project state as of [date]" section, and both went stale and misled whoever read them next — 8 days stale when first audited, 14 days stale the second time. The fix is structural, not another refresh: nothing dated belongs in this file.
 
-- **Current branch, page inventory, open decisions:** read `PROJECT_STATE.md` fresh, every time. It states explicitly that it wins over every other file on current state — including this one.
+- **Current branch and open decisions:** read `PROJECT_STATE.md` fresh, every time. It states explicitly that it wins over every other file on current state — including this one. **Page inventory:** read `_ai-context/page-inventory.md`.
 - **Recent history and rationale:** read `_session-logs/` (most recent first) and, for anything still being negotiated between agents, the dated threads in `AI-Working/Messages/`.
 - **Never treat a "current state" claim in this file, or any other file in `Protocols/`, as current without checking `PROJECT_STATE.md` first.**
 

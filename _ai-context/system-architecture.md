@@ -3,16 +3,21 @@ type: reference
 title: "System Architecture — cameronloudon.github.io and the AI Collaboration System"
 role: Publish
 wrapper: Claude Code
-identity: Sonnet 5
-generated: { by: Claude Code/Sonnet 5, at: 2026-07-31T15:10:18+10:00 }  # generated from wrapper:+identity:+commit-date - do not hand-edit
+identity: Opus 5.5
+generated: { by: Claude Code/Opus 5.5, at: 2026-12-20T05:20:48+10:00 }  # generated from wrapper:+identity:+commit-date - do not hand-edit
 aliases:
   - system architecture document
   - architecture reference
   - Auditor baseline document
 refs:
+  - ../AGENTS.md
   - ../PROJECT_STATE.md
   - ../AI_INSTRUCTIONS.md
   - ../CLAUDE.md
+  - ./CONTEXT.md
+  - ./session/CONTEXT.md
+  - ./page-inventory.md
+  - ./enforcement-basis.md
   - ./auditor-charter.md
   - ./messages-promotion-procedure.md
   - ./outside-conversation-capture-convention.md
@@ -21,10 +26,11 @@ refs:
   - ./generate-stats-data.ps1
 ---
 
-**Last updated:** 2026-07-31 (session-69)
+**Last updated:** 2026-12-20 (session-86)
 **Status:** Full rewrite, superseding `AI-Working/Messages/audit-reference-standalone-2026-07-05.md` (the 2026-07-05 version, DeepSeek-audited — see Open Decision #28). That document was used as a structural template, not a binding one; sections, emphasis, and content have all changed where the system itself changed. This document is the prerequisite deliverable named in `auditor-charter.md` §7 — the Auditor's Function B (drift detection) verifies it against reality every run. Piloted as the first `_ai-context/` file to carry OKF frontmatter, per consensus with Cowork (`AI-Working/Messages/ccode-to-cowork-2026-07-11-okf-pilot-agreed.md`).
 **2026-07-31 update:** Cameron asked directly whether this document reflected everything built since. It didn't — two genuinely structural additions were missing, not fast-changing facts this document is designed to exclude. §5a (mechanical state verification) and §5b (the Stats data-generation pipeline) added; §5's own diagram and bullets extended to include `generate-index-entry.ps1`, built after this document's prior update and never folded in.
-**Single-sourcing rule this document follows:** anything that changes often — the active branch, the current Open Decisions list, exact page/file inventories, the Capability Baseline tables — is not duplicated here. It lives in `PROJECT_STATE.md`, cited by `refs:`, not restated. This document describes *structure*: what doesn't change every session, even when the specific facts inside that structure do.
+**2026-12-20 update:** brought into line with the ICM restructure of 2026-12-18 (`PROJECT_STATE.md` Open Decision #68, PR #109), which this document had not been updated for. §4a (the session cycle) added; §6 (instruction file map) rewritten around `AGENTS.md`; §5a and §9 point to the files that left `PROJECT_STATE.md`. Older errors corrected in the same pass: §2's Auditor status and access, §4's and §6's enforcement claims, §5's audit-findings route and index-completeness gap, §5b's account of "What's Next", and §7's `index.html` rule. Section numbers are unchanged, because other files cite them.
+**Single-sourcing rule this document follows:** anything that changes often is cited, not restated. The active branch, open decisions and who fills each role live in `PROJECT_STATE.md`; published pages in `page-inventory.md`; the file list in `_ai-context/CONTEXT.md`. This document describes *structure*: what doesn't change every session, even when the specific facts inside that structure do.
 
 ---
 
@@ -34,7 +40,7 @@ A complete, current, self-contained picture of how this repository and its surro
 
 ## 2. System overview
 
-The system has four roles, only one of which is currently instantiated in more than name. All four exist to serve one stated goal: **AI independence** — the ability to swap which Tool, Model, and Runtime fills any role, without the record of what happened depending on any one of them (`PROJECT_STATE.md` Capability Baseline; full role definitions: `AI_INSTRUCTIONS.md` §3).
+The system has four roles, defined by file access rather than by product. All four exist to serve one stated goal: **AI independence** — the ability to swap which Tool, Model, and Runtime fills any role, without the record of what happened depending on any one of them. Full role definitions and access: `AI_INSTRUCTIONS.md` §3.
 
 ```mermaid
 flowchart LR
@@ -42,18 +48,28 @@ flowchart LR
     DA -->|Ready/| PA[Publish Agent<br/>currently Claude Code]
     PA -->|branch + PR| C
     C -->|merge confirmation| PA
-    PA -->|Phase 2 sync| M[(AI-Prod mirror)]
+    PA -->|step 04 sync| M[(AI-Prod mirror)]
     DA <-->|Messages/| PA
     R[Review Agent<br/>rotating, cold] -.->|reviews docs| C
-    A[Auditor<br/>cold, read-only<br/>ratified, not instantiated] -.->|audit-findings| C
+    A[Auditor<br/>cold, read-only] -.->|audit findings,<br/>own workspace| C
+    DA -.->|reads| M
     A -.->|reads| M
-    A -.->|reads, once granted| W[(AI-Working)]
 ```
 
-- **Draft Agent** — drafts structured content only (no HTML, no frontmatter). Read/write on `AI-Working\`; read-only on the `AI-Prod` mirror; no direct repo/git access.
-- **Publish Agent** — authors all HTML/frontmatter from Draft Agent content, commits, pushes, runs Phase 2. Read/write on the repo; read-only on `AI-Working\Ready\`; read/write on `AI-Working\Messages\`; read on `AI-Working\Audit\`.
-- **Review Agent** — external, rotating (most recently DeepSeek), reviews documents Cameron provides. No standing access.
-- **Auditor** — cold, independent, read-only on the `AI-Prod` mirror only (not the live repo — corrected 2026-07-26, `auditor-charter.md` §5; git-state verification is out of scope for this Auditor by design). Writes only its own `type: audit-finding` reports to its own designated workspace — never directly to `AI-Working\Audit\`, which is populated only by Cameron's own manual relay after he reviews and approves a report (charter §5, amended 2026-07-12; this line was still describing the pre-amendment model, caught 2026-07-26 during a cold walk — see `PROJECT_STATE.md` Open Decision #47). Charter ratified 2026-07-11; multiple real Function A runs completed since — see `PROJECT_STATE.md`'s Capability Baseline and `_audit-findings/` for current status.
+- **Draft Agent** — drafts structured content only (no HTML, no frontmatter). Read/write on `AI-Working\` and, additively, `AI-Evidence\`; reads the repo through the `AI-Prod` mirror; no direct repo/git access.
+- **Publish Agent** — authors all HTML/frontmatter from Draft Agent content, commits, pushes, syncs the mirror after merge. Read/write on the repo; read-only on `AI-Working\Ready\`; read/write on `AI-Working\Messages\`; read on `AI-Working\Audit\`; additive write on `AI-Evidence\`.
+- **Review Agent** — external, rotating, reviews documents Cameron provides. No standing access.
+- **Auditor** — cold, independent, read-only on the `AI-Prod` mirror and any document Cameron provides; not the live repo, so git-state checks are out of scope by design (`auditor-charter.md` §5). Writes only its own `type: audit-finding` reports, to its own workspace, never to `AI-Working`. Charter ratified 2026-07-11; first genuine run 2026-07-19 (`_audit-findings/`).
+
+**Folders beside the repo**, all under `C:\Users\camer\Documents\AI\`:
+
+| Folder | What it is |
+|---|---|
+| `AI-Prod\` | Read-only mirror of `main`, written only by the post-merge sync |
+| `AI-Working\` | Live working area: `Drafts\` → `Ready\` → `Completed\`, plus `Messages\`, `Audit\`, `Protocols\` and `Prompts\` |
+| `AI-Evidence\` | Raw session logs, transcripts and action digests. Additive only; not in git |
+| `AI-Prod-ICM\` | Sandbox used to build and test the ICM restructure before it went live. Not a mirror, not kept in sync |
+| `Tools\` | Pinned third-party tools, read-only |
 
 Current tool/model filling each role, and every tested alternative: `PROJECT_STATE.md`, Tool/Model/Runtime Matrix — not duplicated here, since it changes every time something gets retested.
 
@@ -81,30 +97,59 @@ flowchart TD
     PH --> AP[(AI-Prod mirror)]
 ```
 
-This separation exists specifically so neither agent can accidentally modify the other's files — enforced by filesystem permission grants for the Publish Agent (`.claude/settings.json`), by convention for the Draft Agent (a real enforcement-parity gap, not yet closed — see §8).
+This separation exists so neither agent can accidentally modify the other's files. It rests mostly on convention: `.claude/settings.json` pre-approves some of the Publish Agent's access but contains no `deny` rules, so a step outside it prompts Cameron rather than being blocked. What is and isn't technically enforced, boundary by boundary: `enforcement-basis.md`.
 
-**Phase 2, precisely:** triggered by Cameron pasting the GitHub merge-confirmation message, not by any automated hook. Step 1 (state correction) happens before step 2 (sync) — this ordering exists because the branch-staleness bug (`PROJECT_STATE.md` Open Decisions #19/#21) recurred three times when correction depended on the next session happening to start, rather than firing at the merge event itself.
+**Phase 2, precisely** (procedure: `session/04-sync.md`): triggered by Cameron pasting the GitHub merge-confirmation message, not by any automated hook. State correction and the new branch come before the sync — this ordering exists because the branch-staleness bug (`decisions-archive.md` #19/#21) recurred three times when correction depended on the next session happening to start, rather than firing at the merge event itself.
+
+## 4a. The session cycle
+
+Added by the 2026-12-18 ICM restructure (Interpretable Context Methodology, Open Decision #68). The repeating unit of work is **the session**. Each step is a contract file in `_ai-context/session/` with the same four parts: Inputs, Process, Outputs, Check. An agent reads only the contract for its current step, and nothing moves on until that step's check passes.
+
+```mermaid
+flowchart LR
+    S0[00 new-tool check<br/>first time in a role only] --> S1[01 start]
+    S1 --> S2P[02 publish content]
+    S1 --> S2M[02 promote messages]
+    S1 -->|no contract:<br/>discussion, review| S3
+    S2P --> S3[03 close<br/>two-message handshake]
+    S2M --> S3
+    S3 -->|Cameron opens<br/>and merges PR| S4[04 sync]
+    S4 -->|next session branch| S1
+    D2[02 draft content] -->|Cameron approves| D3A[03 draft hand-over, A<br/>file to Ready/]
+    D3A -->|handoff message| S2P
+    S4 --> D3B[03 draft hand-over, B<br/>file to Completed/]
+```
+
+- **The `02-` contracts share a number on purpose**: step 02 is "the work", and the task decides which one applies.
+- **The Draft Agent's session start** is in `draft-agent-config.md`, not `01-start.md`, which routes there.
+- **There are no per-step `output/` folders**, a deliberate departure from ICM's usual layout: outputs go where Jekyll and the record require.
+- **`_ai-context/_templates/`** holds the starters the contracts tell an agent to copy.
+- **`session-close.ps1`** runs step 03's mechanical parts in order, in two phases either side of the hand-written session log.
+
+One-screen version: `session/CONTEXT.md`.
 
 ## 5. The evidence and knowledgebase layer
 
-Did not exist in the 2026-07-05 predecessor document. Built across sessions 26–32 (`PROJECT_STATE.md` Open Decisions #34–#48).
+Did not exist in the 2026-07-05 predecessor document. Built across sessions 26–32 (`decisions-archive.md` #34–#48).
 
 ```mermaid
 flowchart LR
     AWM[AI-Working/Messages/<br/>plain From/To/Date/Re] -->|OKF-stamp + promote| MB[(_messages/<br/>git-tracked, chain-of-custody)]
-    AWA[AI-Working/Audit/<br/>Auditor writes findings] -->|verbatim promote| AF[(_audit-findings/<br/>git-tracked, sibling to _messages)]
+    AUD[Auditor writes findings<br/>in its own workspace] -->|Cameron reviews,<br/>relays by hand| AWA[AI-Working/Audit/]
+    AWA -->|verbatim promote| AF[(_audit-findings/<br/>git-tracked, sibling to _messages)]
     MB --> GEN[generate-links-footer.ps1<br/>refs: is canonical]
     AF --> GEN
     GEN --> WL[Generated ## Links footer<br/>Obsidian-visible wikilinks]
     MB --> GIE[generate-index-entry.ps1<br/>console output only]
-    GIE --> IDX[index.md entry line<br/>human places it]
+    GIE --> IDX[index.md entry line<br/>agent places it by hand]
+    IDX --> CMI[check-messages-index-completeness.ps1<br/>every file has an entry]
     JSONL[Raw session JSONL<br/>.claude/projects/.../*.jsonl] -->|extract-session-transcript.ps1| MT[Mechanical transcript<br/>+ provenance stamp]
     JSONL -->|-IncludeActions, adopted policy| AD[(AI-Evidence/action-digests/<br/>local, unpromoted)]
     MT --> MB
 ```
 
-- **`_messages/`** — git-tracked chain-of-custody bundle. `type:` (`message`/`transcript`/`summary`/`index`) comes from reading content, never from filename or self-description (Open Decision #34). Every content file carries `aliases:` and `refs:`; `refs:` is the single source of truth, every other link representation (the generated footer) is mechanically derived and marked as such, never hand-edited (Open Decision #42). Full promotion procedure: `messages-promotion-procedure.md`.
-- **`generate-index-entry.ps1`** (Open Decision #57, session-67) — reads one promoted file's frontmatter and assembles `_messages/index.md`'s entry-line format to console only; never writes to `index.md` directly. Thread placement, sub-group headers, editorial framing, and the Gaps section stay entirely hand-composed — deliberately smaller scope than `generate-links-footer.ps1`, since `index.md` is genuinely hand-curated narrative, not a flat generated list. Does not verify every real `_messages/` file has a corresponding entry at all — a separate, still-open gap, `PROJECT_STATE.md` Open Decision #61.
+- **`_messages/`** — git-tracked chain-of-custody bundle. `type:` (`message`/`transcript`/`summary`/`index`) comes from reading content, never from filename or self-description (Open Decision #34). Every content file carries `aliases:` and `refs:`; `refs:` is the single source of truth, every other link representation (the generated footer) is mechanically derived and marked as such, never hand-edited (Open Decision #42). Contract: `session/02-promote-messages.md`; what each file must carry: `messages-promotion-procedure.md`. `index.md` is searched, never read in full.
+- **`generate-index-entry.ps1`** (Open Decision #57, session-67) — reads one promoted file's frontmatter and assembles `_messages/index.md`'s entry-line format to console only; never writes to `index.md` directly. Thread placement, sub-group headers, editorial framing, and the Gaps section stay entirely hand-composed — deliberately smaller scope than `generate-links-footer.ps1`, since `index.md` is genuinely hand-curated narrative, not a flat generated list. It does not check that every file has an entry; `check-messages-index-completeness.ps1` does (Open Decision #61, resolved 2026-07-31), and that check is mandatory at every session close.
 - **`_audit-findings/`** — same treatment, sibling collection for the Auditor's own reports. Verbatim-promotion rule layered on top: the promoting agent is an audited party and never edits a finding's content; the generated footer is the one exception, since it's derived, not authored (`auditor-charter.md` §6).
 - **Provenance stamping** — mechanical transcripts carry `source-path`/`source-sha256`/`extraction-script-version`, converting "trust this transcript" into a checkable claim (Open Decision #44). If the source log was still open/growing at extraction time, the hash covers only the extracted slice, disclosed via `source-sha256-note`, not the whole file.
 - **Action-digest capture** — `extract-session-transcript.ps1 -IncludeActions` (Claude Code) and Cowork's own Python equivalent, mirroring the same per-field-truncation logic independently on her own platform, both run at every future mechanical extraction as a matter of course, output held locally and unpromoted (`AI-Evidence\action-digests\<platform>\`) until an actual Auditor consumer exists. Two independent implementations of the same policy, not one shared script — decoupling capture from adoption exists because the raw JSONL evidence is itself on a retention clock — waiting to decide risks losing it permanently (Open Decision #45).
@@ -112,15 +157,16 @@ flowchart LR
 
 ## 5a. Mechanical state verification (Function B)
 
-Did not exist in this document's 2026-07-11 version — built session-56, ratified session-57 (2026-07-27) via the propose→review→cold-read-twice→ratify→commit process settled for this exact category of script (`PROJECT_STATE.md` Open Decision #59). Distinct from, and a precursor to, the Auditor's own cold-context judgment-layer work referenced in §9 below — Function B was split deliberately into a mechanical half (structural claims, checkable by a script) and a semantic half (contradictions between documents, requiring judgment) that stays cold-context by design, not something a script should attempt.
+Did not exist in this document's 2026-07-11 version — built session-56, ratified session-57 (2026-07-27) via the propose→review→cold-read-twice→ratify→commit process settled for this exact category of script (`decisions-archive.md` #59). Distinct from, and a precursor to, the Auditor's own cold-context judgment-layer work referenced in §9 below — Function B was split deliberately into a mechanical half (structural claims, checkable by a script) and a semantic half (contradictions between documents, requiring judgment) that stays cold-context by design, not something a script should attempt.
 
-`_ai-context/function-b-state-check.ps1` checks three things, report-only, changing nothing:
+`_ai-context/function-b-state-check.ps1` makes four checks, report-only, changing nothing:
 
 1. **Active Branch** — `PROJECT_STATE.md`'s claimed branch against `git branch --show-current`.
-2. **Session-log enumerated list** — the `existing session logs are:` sentence against real files in `_session-logs/`.
-3. **Page Inventory tables** — six sections (`_ideas/`, `_signals/`, `_now/`, `_session-logs/`, `_audit-findings/`, `_messages/`) checked against disk. Five run in **Table mode** (row-by-row comparison against folder contents). `_messages/` runs in **Count mode** since 2026-07-31 (session-66) — `PROJECT_STATE.md`'s own `_messages/` table was compressed to a stub stating a total rather than listing all 515+ entries individually (a real token-cost fix, not a scope reduction — full per-file detail moved to `_messages/index.md`, the one file already confirmed as the actual Obsidian-graph-visible node for this corpus, `PROJECT_STATE.md` Open Decision #35). Count mode compares that stated total against a real `Get-ChildItem` count instead of summing table rows.
+2. **Next decision number** — `NEXT_DECISION_NUMBER` must be higher than every number in the open-decisions table and `decisions-archive.md`. (Replaced the old session-log-list check on 2026-12-18; the session-log table is now generated from disk and covered by check 3.)
+3. **Page inventory** — six sections of `page-inventory.md` (`_ideas/`, `_signals/`, `_now/`, `_session-logs/`, `_audit-findings/`, `_messages/`) against disk. Five are compared row by row; `_messages/` is compared as a stated total, since its per-file detail lives in `_messages/index.md`.
+4. **Stats page** — the number of `whats_next` entries in `_data/stats.json` against the number of open decisions.
 
-Exit codes 0/1/2 (clean / script error / findings present) — deliberately composable into future automation, not just interactive use. Currently run manually by the Publish Agent after state-changing edits, and mandatorily before closing an Open Decision (paired with `cascade-check.ps1`). **Not yet a universal session-close gate** — whether it should be mandatory at every ordinary close, not just after promotion batches or decision closures, is a real, still-open gap named by a cold-context audit of the Publish Agent onboarding path (session-67) and not yet resolved.
+Exit codes 0/1/2 (clean / script error / findings present). Runs at every session start (`session/01-start.md`, where each finding must be resolved or reported), at the end of a promotion batch, and at every session close through `session-close.ps1 -Phase Pre`, where its findings are advisory and do not stop the close.
 
 ## 5b. The Stats data-generation pipeline
 
@@ -128,42 +174,60 @@ Built 2026-07-31 (session-67) — Cameron's request for a public page showing re
 
 ```mermaid
 flowchart LR
-    PS[PROJECT_STATE.md] --> GSD[generate-stats-data.ps1]
+    PS[PROJECT_STATE.md<br/>open decisions] --> GSD[generate-stats-data.ps1]
     MSG[(_messages/*.md<br/>disk count)] --> GSD
-    SL[(_session-logs/*.md<br/>disk count)] --> GSD
+    SL[(_session-logs/*.md<br/>disk count, public catches)] --> GSD
+    WN[whats_next<br/>written by hand] -->|count checked| GSD
     DA[decisions-archive.md<br/>headers cross-referenced] --> GSD
     GSD --> HIST[stats-history.json<br/>forward-only, seeded once]
     GSD --> DATA[(_data/stats.json)]
-    DATA -->|site.data, Liquid,<br/>server-rendered| STATS[/stats/<br/>public page]
+    DATA -->|site.data, Liquid,<br/>server-rendered| STATS["/stats/<br/>public page"]
 ```
 
 - **`_ai-context/generate-stats-data.ps1`** — computes sessions logged, articles published (real collection entries only, excluding each collection's own hand-written index page), messages archived (excluding `_messages/index.md` itself, which is curation, not an archived exchange), and open decisions. The open-decisions count is cross-referenced against `decisions-archive.md`'s own `## Decision #N` headers rather than parsed from `PROJECT_STATE.md`'s Gate column — the Gate column isn't a reliable single-column signal (a decision can be genuinely open with a Gate of just an em-dash if its live status lives in its Owner-column prose instead), found the hard way when an early version of the script undercounted real open decisions.
 - **Growth history** — forward-only, same precedent as `role:`/`wrapper:`/`identity:` and every other append-only convention in this project: seeded once with real historical checkpoints mined from `git log` on `PROJECT_STATE.md`'s own text (exact commit hashes cited in the seed data), then appended to at every subsequent run rather than reconstructed from full git archaeology.
 - **`_data/stats.json`** — Jekyll's own `site.data` mechanism, not a client-side fetch. Rendered server-side via Liquid at GitHub Pages' own build time; no JavaScript dependency for the page's numbers.
-- **Refresh cadence: session-close**, alongside the other `PROJECT_STATE.md` updates — not a live backend, not a GitHub Action. Cameron's explicit direction, matching this project's general preference for the simplest mechanism that stays correct over an always-fresh one that adds infrastructure.
-- **Deliberately out of scope for this script**: the page's "What's Next" and "Caught and Fixed" sections are real editorial content — drafted by the Draft Agent, or re-derived by the Publish Agent from an established template at rebuild time (a standing process handoff settled the same session the page was built), never mechanically generated. Same content/HTML boundary this project applies everywhere else.
+- **Refresh cadence: session-close**, run by `session-close.ps1 -Phase Post` after the session log exists, so the new log is counted — not a live backend, not a GitHub Action. Cameron's explicit direction, matching this project's general preference for the simplest mechanism that stays correct over an always-fresh one that adds infrastructure.
+- **What stays hand-written**: since 2026-08-04 the page's "What's Next" and "Caught and Fixed" sections are rendered from `_data/stats.json` rather than written into the page. The `whats_next` text is still written by hand; the script only checks that it has one entry per open decision, and fails if not. Catches are lifted from the "Caught and fixed (public)" lines in session logs, so their wording is authored too.
 
 ## 6. Instruction file map
 
-| File | Audience | Precedence |
+Restructured 2026-12-18 so an agent loads a small entry file and then only what its step needs.
+
+```mermaid
+flowchart TD
+    CL[CLAUDE.md<br/>Claude Code auto-load] --> AG[AGENTS.md<br/>entry file for every agent]
+    ON[ONBOARDING.md<br/>old entry, pointer only] --> AG
+    AG --> PS[PROJECT_STATE.md<br/>current state]
+    AG --> AI[AI_INSTRUCTIONS.md<br/>canonical rules]
+    AG --> SC[_ai-context/session/<br/>contract for this step]
+    AG --> DC[draft-agent-config.md<br/>Draft Agent's rules]
+    AG --> CX[_ai-context/CONTEXT.md<br/>reference router]
+    CX --> REF[One reference file,<br/>when the task needs it]
+```
+
+| File | Audience | Role and precedence |
 |---|---|---|
-| `ONBOARDING.md` | Any new AI, first session only | Directs to `AI_INSTRUCTIONS.md` and `PROJECT_STATE.md` next |
-| `AI_INSTRUCTIONS.md` | Any AI, every session | States its own precedence: authoritative on intent/conventions, governs over `CLAUDE.md` on conflict |
-| `CLAUDE.md` | Claude Code specifically; auto-loads every session | Subordinate to `AI_INSTRUCTIONS.md` by that file's own rule |
-| `PROJECT_STATE.md` | Any AI, required reading every session | Outranks `AI_INSTRUCTIONS.md` on current state specifically — the one file that changes every session |
-| `_ai-context/*` | Whichever role a given file addresses, read on demand | Stable reference material — not auto-loaded, read when a task calls for it (token-cost distinction from `CLAUDE.md`: see `AI-Working/Messages/ccode-to-cowork-2026-07-11-instruction-file-okf-pilot-proposal.md`) |
+| `AGENTS.md` | Every agent, every session, first | Entry file: routes by role and by what just happened. Holds no procedures |
+| `PROJECT_STATE.md` | Every agent, every session | Wins on current state: branch, next IDs, open decisions, who fills each role |
+| `AI_INSTRUCTIONS.md` | Every agent (the Draft Agent reads its derivative instead) | Canonical rules; wins over every tool-specific file. Section numbers are permanent: a section that moved leaves a stub |
+| `_ai-context/session/*` | Whoever is on that step | The only home for each procedure (§4a) |
+| `_ai-context/draft-agent-config.md` | Draft Agent | Derivative of `AI_INSTRUCTIONS.md` |
+| `CLAUDE.md` | Claude Code; auto-loads | Pointer to `AGENTS.md`, plus heading stubs. Subordinate to `AI_INSTRUCTIONS.md` |
+| `ONBOARDING.md` | Nobody new | Pointer to `AGENTS.md`, kept so old references resolve |
+| `_ai-context/CONTEXT.md` | Any agent needing a reference file or script | Router: says which one file to read, and when |
 
-Full current inventory with per-file detail: `PROJECT_STATE.md`, Instruction File Index — not duplicated here, since it changes whenever a file is added, retired, or re-scoped.
+Every file in `_ai-context/`, with its purpose: `_ai-context/CONTEXT.md` — not duplicated here, since it changes whenever a file is added, retired, or re-scoped.
 
-**Known enforcement-parity gap, still open:** the Publish Agent's access is enforced by real, checked grants (`.claude/settings.json`). The Draft Agent's restrictions are convention-only — nothing technical stops Cowork from writing outside her documented scope except being told not to (demonstrated live, Open Decision #38: an unauthorized rescue, disclosed by Cowork herself the same day). Whichever tool eventually fills the Auditor role needs its own enforcement question answered empirically, not assumed — Fable 5's own AI-Auditor workspace, for instance, currently has *zero* access to `AI-Working` at all, confirmed by Fable itself hitting that boundary directly (Open Decision #47).
+**Known enforcement gap, still open:** most role boundaries are instructions, not technical blocks, for both agents. The Draft Agent's was crossed once in practice (`decisions-archive.md` #38: an unauthorized rescue, disclosed by Cowork the same day). The Auditor's is the strongest: its platform refuses disabled tools whatever the prompt says. Evidence for each boundary, and what remains unconfirmed: `enforcement-basis.md`.
 
 ## 7. Structural conventions
 
-- **Directory-per-entry when an entry has, or is likely to need, sub-pages; flat file remains valid for a single-page entry with none in view.** Narrower than "directory-per-entry universally," which was considered and rejected — a universal rule would have forced migrating entries with no functional gain.
-- **No file named `index.html` inside a directory-pattern entry** — the file is named after the directory/topic instead, safe because every entry declares an explicit `permalink:`. The one exception is the true site-root `index.html`, a universal Jekyll convention, not a project-specific exception.
-- **`_ideas/`, `_signals/`, `_now/`, `_skills/` remain declared Jekyll collections**, not plain undeclared directories, even though every index page in the site is currently hand-authored rather than collection-generated — preserves the option to generate them automatically later, which would close a confirmed defect class (a published entry not appearing on its own hand-written index because nobody remembered to add it — `rct-validation-checklist.md` §2 now makes this an explicit checklist item).
-- **Every deviation from an otherwise-consistent pattern requires an explicit, discoverable written explanation** — an undocumented deviation is treated as a defect regardless of cause. (`_ideas/marketing-os-foundation.html` carries a documented legacy-file note and is compliant under this rule as-is; it is not a pattern to replicate.)
-- **Root-level separation (former Rule 5.4) and the `about/` restructuring (former Rule 5.5)** — both open questions in the 2026-07-05 predecessor document — are done. Root now holds only instruction/config files plus `index.html`, the one universal exception. Full history: `PROJECT_STATE.md` Open Decision #30.
+- **Directory-per-entry when an entry has, or is likely to need, sub-pages; flat file remains valid for a single-page entry with none in view.** Narrower than "directory-per-entry universally," which was considered and rejected — a universal rule would have forced migrating entries with no functional gain. New `_ideas/` entries are the exception: they always use a folder (`AI_INSTRUCTIONS.md` §6).
+- **Entry file names differ by collection.** New `_ideas/` entries use `index.html` inside a named folder (`ai-content-creation-spec.md` §6; reference: `_ideas/man-with-two-brains/`). `_signals/` and `_now/` entries, and three older `_ideas/` ones, name the file after its folder. Both are safe, because every entry declares an explicit `permalink:`. (This line previously said no entry may use `index.html`, which matched neither the spec nor most `_ideas/` entries.)
+- **`_ideas/`, `_signals/`, `_now/`, `_skills/`, `_session-logs/` are declared Jekyll collections** (`_skills/` is declared but has no folder yet), not plain undeclared directories, even though every index page in the site is currently hand-authored rather than collection-generated — preserves the option to generate them automatically later, which would close a confirmed defect class (a published entry not appearing on its own hand-written index because nobody remembered to add it — `rct-validation-checklist.md` §2 now makes this an explicit checklist item).
+- **Every deviation from an otherwise-consistent pattern requires an explicit, discoverable written explanation** — an undocumented deviation is treated as a defect regardless of cause. (`_ideas/marketing-os-foundation.html` is documented as a legacy flat file in `page-inventory.md` and is compliant under this rule as-is; it is not a pattern to replicate.)
+- **Root-level separation (former Rule 5.4) and the `about/` restructuring (former Rule 5.5)** — both open questions in the 2026-07-05 predecessor document — are done. Root now holds only instruction/config files plus `index.html`, the one universal exception. Full history: `decisions-archive.md` #30.
 - **`_messages/`/`_audit-findings/` follow their own, separate convention** — §5 above and `messages-promotion-procedure.md` — not the HTML/frontmatter rules in this section, which govern published site content only.
 
 ## 8. Known permanent limits
@@ -176,23 +240,38 @@ Full current inventory with per-file detail: `PROJECT_STATE.md`, Instruction Fil
 
 ## 9. Where current state actually lives
 
-This document does not track: the active branch, open decisions, page/file inventories, the Capability Baseline, or anything else that changes session to session. That's `PROJECT_STATE.md`, by design — re-deriving or duplicating it here would recreate exactly the staleness risk this document exists to prevent (`auditor-charter.md` §7's own design requirement: single-sourced where possible). The Auditor's Function B checks this document against `PROJECT_STATE.md` and the live repo on every run — a structural fact stated wrong here is itself a finding.
+| Fact | Home |
+|---|---|
+| Active branch, next IDs, open decisions, who fills each role | `PROJECT_STATE.md` |
+| Published pages and session logs | `page-inventory.md` |
+| Instruction files and scripts | `_ai-context/CONTEXT.md` |
+| Role access | `AI_INSTRUCTIONS.md` §3 |
+| What enforces each boundary | `enforcement-basis.md` |
+| Closed decisions; past close-outs | `decisions-archive.md`; `session-closeout-archive.md` |
+| Why each rule exists | `instruction-provenance.md` |
+
+Duplicating any of these here would recreate the staleness risk this document exists to prevent (`auditor-charter.md` §7: single-sourced where possible). The Auditor's Function B checks this document against those files and the repo content in the mirror — a structural fact stated wrong here is itself a finding.
 
 ## 10. Explicit scope exclusions
 
 - No migration sequence, timeline, or task breakdown for anything mentioned as structural-but-unfinished.
 - Does not certify every file in the repo or `AI-Working` has been read in full — certifies that everything identified during the review producing this document has been accounted for, stated plainly.
-- Whether `karpathy-llm-wiki`'s self-compiling capability, Graphify, or any other discovery-layer tool gets adopted is out of scope — referenced in `PROJECT_STATE.md` Open Decision #37 only.
+- Whether `karpathy-llm-wiki`'s self-compiling capability, Graphify, or any other discovery-layer tool gets adopted is out of scope — referenced in `decisions-archive.md` #37 only.
 
 ---
 
-*Prepared by the Publish Agent (Claude Code), full rewrite superseding the 2026-07-05 predecessor, decisions and scope confirmed by Cameron Loudon. 2026-07-11.*
+*Prepared by the Publish Agent (Claude Code), full rewrite superseding the 2026-07-05 predecessor, decisions and scope confirmed by Cameron Loudon. 2026-07-11. Updated for the ICM restructure at Cameron's request, 2026-12-20.*
 
 ## Links
 <!-- generated from refs: - do not hand-edit -->
+- [[AGENTS]]
 - [[PROJECT_STATE]]
 - [[AI_INSTRUCTIONS]]
 - [[CLAUDE]]
+- [[CONTEXT]]
+- [[CONTEXT]]
+- [[page-inventory]]
+- [[enforcement-basis]]
 - [[auditor-charter]]
 - [[messages-promotion-procedure]]
 - [[outside-conversation-capture-convention]]

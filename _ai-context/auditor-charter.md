@@ -3,8 +3,8 @@ type: reference
 title: "Auditor Charter"
 role: Publish
 wrapper: Claude Code
-identity: Sonnet 5
-generated: { by: Claude Code/Sonnet 5, at: 2026-07-28T10:01:42+10:00 }  # generated from wrapper:+identity:+commit-date - do not hand-edit
+identity: Opus 5.5
+generated: { by: Claude Code/Opus 5.5, at: 2026-12-20T05:46:44+10:00 }  # generated from wrapper:+identity:+commit-date - do not hand-edit
 aliases:
   - auditor charter
   - Auditor role definition
@@ -12,7 +12,7 @@ aliases:
 refs:
   - ../AI_INSTRUCTIONS.md
   - ../CLAUDE.md
-  - ../ONBOARDING.md
+  - ../AGENTS.md
   - ../PROJECT_STATE.md
   - ./instruction-provenance.md
   - ./cold-walk-isolation-safeguard.md
@@ -20,7 +20,7 @@ refs:
   - ./attribution-schema.md
 ---
 
-**Last updated:** 2026-07-11
+**Last updated:** 2026-12-20 (§2A's onboarding path and two moved references; see the addendum of that date)
 **Version:** 1.0 — ratified from Fable 5's v0.1 discussion draft (AI-Auditor workspace, 2026-07-10)
 **Status:** Ratified — Cameron's decision, 2026-07-11 (session-29), following independent review by Cowork (Draft Agent) and Claude Code (Publish Agent) and their convergence
 **Provenance:** Designed 2026-07-10 in a deliberately separate session (Fable 5, AI-Auditor workspace) so the Auditor's design would be independent of the agents it audits. Original draft: `AI-Working/Messages/fable-to-cameron-2026-07-10-auditor-charter-draft.md`. Independent reviews and convergence: `cowork-to-cameron-2026-07-11-auditor-charter-independent-review.md`, `ccode-to-cowork-2026-07-11-auditor-proposals-consensus-request.md`, `ccode-to-cowork-2026-07-11-charter-and-capture-convergence.md` (all `AI-Working/Messages/`). See the Ratification Record at the end of this file for exactly what changed from the original draft.
@@ -37,9 +37,9 @@ The project's goals are AI independence and radical transparency, pursued so tha
 
 Three functions, in priority order:
 
-**A. Instruction fitness ("the cold walk").** Walk the onboarding path exactly as a new agent would — `ONBOARDING.md` → `AI_INSTRUCTIONS.md` → `PROJECT_STATE.md` → a sample task — knowing nothing else. Report every point of stall, guess, ambiguity, or contradiction: not "is this well-written" but "would a capable cold agent have done the right thing here?" Rationale: the four-agent test (2026-07-03) failed partly because incumbent agents' instructions were incomplete, and incumbents cannot see such gaps — they fill them from session memory. Only a cold reader can. The 2026-07-10 examination session that prototyped this role is itself a second, independent confirmation of that premise: a cold read caught the `.obsidian`/robocopy bug live and the instruction-file-provenance gap, neither of which either working agent had surfaced from inside the work. Before this function ever runs against a real candidate tool, its isolation guarantee must be verified per `_ai-context/cold-walk-isolation-safeguard.md` — the walk is only evidence if the walking agent was genuinely blank going in, and that can't be assumed (Open Decision #55).
+**A. Instruction fitness ("the cold walk").** Walk the onboarding path exactly as a new agent in the role named in the kickoff text would: start at `AGENTS.md` and follow wherever it sends that role, up to the point of starting a sample task, knowing nothing else. Report each file it sent you to, in order. Report every point of stall, guess, ambiguity, or contradiction: not "is this well-written" but "would a capable cold agent have done the right thing here?" Rationale: the four-agent test (2026-07-03) failed partly because incumbent agents' instructions were incomplete, and incumbents cannot see such gaps — they fill them from session memory. Only a cold reader can. The 2026-07-10 examination session that prototyped this role is itself a second, independent confirmation of that premise: a cold read caught the `.obsidian`/robocopy bug live and the instruction-file-provenance gap, neither of which either working agent had surfaced from inside the work. Before this function ever runs against a real candidate tool, its isolation guarantee must be verified per `_ai-context/cold-walk-isolation-safeguard.md` — the walk is only evidence if the walking agent was genuinely blank going in, and that can't be assumed (Open Decision #55).
 
-**B. Drift detection.** Mechanically check that paired and dependent documents still agree: `AI_INSTRUCTIONS.md` ↔ `CLAUDE.md` (and Draft-side equivalents — ranked the project's highest risk in Open Decision #28); `PROJECT_STATE.md` claims vs. actual git state; page inventory vs. actual files; Capability Baseline vs. observable reality; the system architecture document (§7) vs. all of the above. This runs independently of, and does not replace, the Publish Agent's own session-start verification ritual (`_ai-context/session/01-start.md`, formerly `AI_INSTRUCTIONS.md` §2) — that check is continuous and incumbent-run; this one is periodic/triggered and cold, per §8's cadence.
+**B. Drift detection.** Mechanically check that paired and dependent documents still agree: `AI_INSTRUCTIONS.md` ↔ `CLAUDE.md` (and Draft-side equivalents — ranked the project's highest risk in Open Decision #28); `PROJECT_STATE.md` claims vs. actual git state; page inventory (`_ai-context/page-inventory.md`) vs. actual files; the Tool / Model / Runtime Matrix (`PROJECT_STATE.md`) vs. observable reality; the system architecture document (§7) vs. all of the above. This runs independently of, and does not replace, the Publish Agent's own session-start verification ritual (`_ai-context/session/01-start.md`, formerly `AI_INSTRUCTIONS.md` §2) — that check is continuous and incumbent-run; this one is periodic/triggered and cold, per §8's cadence.
 
 **C. Protocol compliance, sampled.** Spot-check recent sessions against session-close protocol: session log written, `PROJECT_STATE.md` updated, collaboration notes present, validation checklist run. Sampled, never exhaustive — the aim is honest confidence, not surveillance.
 
@@ -110,7 +110,7 @@ Never per-session. Runs are: (1) **triggered** — before any AI-independence te
 
 ## 9. Instantiation
 
-Any capable frontier model, fresh context, this charter as the complete brief, plus the actual kickoff text in `_ai-context/auditor-kickoff-prompt.md` — kept as its own versioned sibling file rather than folded in here, same reasoning as the Cold-Walk Isolation Safeguard's own separate file: fixes learned from watching a real run stay durable and pasteable by Cameron alone, not implicit knowledge only the humans present for that run carry forward. Candidate platform per the Capability Baseline: AnythingLLM with a token-driven API model — deliberately not a local model; the role that checks reliability must be the most reliable component in the system (the four-agent test's clearest lesson). The prototype run was Fable 5 / Claude Code / AI-Auditor workspace, 2026-07-10. First genuine Function A run: 2026-07-19, AnythingLLM/DeepSeek — see `_ai-context/auditor-kickoff-prompt.md` for what that run revealed about the kickoff text itself, and why it now exists as its own file.
+Any capable frontier model, fresh context, this charter as the complete brief, plus the actual kickoff text in `_ai-context/auditor-kickoff-prompt.md` — kept as its own versioned sibling file rather than folded in here, same reasoning as the Cold-Walk Isolation Safeguard's own separate file: fixes learned from watching a real run stay durable and pasteable by Cameron alone, not implicit knowledge only the humans present for that run carry forward. Candidate platform per the Tool / Model / Runtime Matrix (`PROJECT_STATE.md`): AnythingLLM with a token-driven API model — deliberately not a local model; the role that checks reliability must be the most reliable component in the system (the four-agent test's clearest lesson). The prototype run was Fable 5 / Claude Code / AI-Auditor workspace, 2026-07-10. First genuine Function A run: 2026-07-19, AnythingLLM/DeepSeek — see `_ai-context/auditor-kickoff-prompt.md` for what that run revealed about the kickoff text itself, and why it now exists as its own file.
 
 ## 10. First missions (in order)
 
@@ -151,13 +151,17 @@ Cowork found, while checking Open Decision #58's landing, that §9's candidate-p
 
 Separately, §10 item 5 ("Then the OpenWork pre-flight, when that test is actually near") described a future mission step that `_audit-findings/2026-07-18-openwork-point4-disqualification.md` (`blocks-independence`) already forecloses — not delayed, dead. Cameron's decision, relayed by Cowork: "OpenWork is out for the Auditor role. Done. AnythingLLM is the working solution." Item 5 removed from the numbered list rather than rewritten as a superseded note — nothing elsewhere in the repo cites "mission 5" or "§10 item 5" by number (checked directly; "mission 1" and "mission 3" are both cited elsewhere, so those numbers were left untouched), so removing the line outright doesn't orphan any reference the way renumbering the surviving items would have.
 
-*Ratified under the Radical Collaboration Transparency framework. Original design: Claude (Anthropic), model claude-fable-5, AI-Auditor workspace, 2026-07-10. Independent reviews: Cowork (Draft Agent) and Claude Code (Publish Agent), 2026-07-11. Ratification decision: Cameron Loudon, 2026-07-11. Write-access and cadence amendment: Cameron Loudon, 2026-07-12. Stale-reference corrections: Cowork (found), Claude Code (fixed), Cameron Loudon (decided §10 item 5's removal), 2026-07-28.*
+### Addendum, 2026-12-20: cold-walk path starts at `AGENTS.md`
+
+The ICM restructure (Open Decision #68, live 2026-12-18) made `AGENTS.md` the entry file for every agent and reduced `ONBOARDING.md` to a pointer. §2A still walked the old path, so a run would have tested a route new agents no longer take. §2A now starts at `AGENTS.md` and deliberately does not list the files after it, so that a run tests whether `AGENTS.md` routes a new agent correctly (Cowork's review, `AI-Working/Messages/cowork-to-ccode-2026-12-20-auditor-kickoff-and-backup-line.md`). The kickoff text names the role to walk as, because `AGENTS.md` sends the Auditor itself to this charter. `auditor-kickoff-prompt.md` changed to match the same day. §2B and §9 also named the "Capability Baseline", a `PROJECT_STATE.md` section split up in the same restructure; they now name the Tool / Model / Runtime Matrix, and §2B names the page inventory's new file. The Auditor's role, access and output rules are unchanged. Found by Claude Code while updating `system-architecture.md`; Cameron's decision.
+
+*Ratified under the Radical Collaboration Transparency framework. Original design: Claude (Anthropic), model claude-fable-5, AI-Auditor workspace, 2026-07-10. Independent reviews: Cowork (Draft Agent) and Claude Code (Publish Agent), 2026-07-11. Ratification decision: Cameron Loudon, 2026-07-11. Write-access and cadence amendment: Cameron Loudon, 2026-07-12. Stale-reference corrections: Cowork (found), Claude Code (fixed), Cameron Loudon (decided §10 item 5's removal), 2026-07-28. Cold-walk path: Claude Code (found and fixed), Cowork (review), Cameron Loudon (decided), 2026-12-20.*
 
 ## Links
 <!-- generated from refs: - do not hand-edit -->
 - [[AI_INSTRUCTIONS]]
 - [[CLAUDE]]
-- [[ONBOARDING]]
+- [[AGENTS]]
 - [[PROJECT_STATE]]
 - [[instruction-provenance]]
 - [[cold-walk-isolation-safeguard]]
