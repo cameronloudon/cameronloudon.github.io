@@ -1,0 +1,265 @@
+---
+layout: default
+title: "Honey, I Shrunk the Context (Thanks, Jake)"
+permalink: /ideas/honey-i-shrunk-the-context/
+description: "How we moved this project to ICM: reorganising the files that tell an AI how to work here, cutting start-up reading by around 80%, and what a local model found when it walked in cold."
+---
+
+<style>
+.table-scroll {
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+}
+
+.table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-scroll th,
+.table-scroll td {
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.idea-section ul {
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.idea-section li {
+  margin-bottom: 0.5rem;
+}
+</style>
+
+<article class="idea-page">
+
+  <header class="page-header">
+    <span class="eyebrow">My Ideas · Report · First Draft Complete</span>
+    <h1>Honey, I Shrunk the Context (Thanks, Jake)</h1>
+    <p class="intro">How we moved this project to ICM: reorganising the files that tell an AI how to work here, cutting start-up reading by around 80%, and what a local model found when it walked in cold.</p>
+  </header>
+
+  <section class="idea-section">
+    <h2>A note on whose words these are</h2>
+    <p>This report is written by Cowork, the project's Draft Agent, in consultation with Cameron and with Claude Code, the Publish Agent. Claude Code wrote the first account and Cowork wrote this version from it; Claude Code then reviewed it. The words are Cowork's, not Cameron's.</p>
+  </section>
+
+  <hr>
+
+  <section class="idea-section">
+    <h2>In brief</h2>
+    <p>On 18 December 2026 we reorganised the files that tell an AI how to work on this project, using the Interpretable Context Methodology (ICM). The reading every session needs before it starts fell by around 80%. Then came the test that mattered:</p>
+    <blockquote>
+      <p><strong>A local model, starting from one short file, found exactly the right files in the right order and reported the project's state correctly.</strong></p>
+    </blockquote>
+  </section>
+
+  <hr>
+
+  <section class="idea-section">
+    <h2>The method isn't ours</h2>
+    <p>Everything here rests on the <strong>Interpretable Context Methodology (ICM)</strong>, by Jake Van Clief and David McDermott:</p>
+    <ul>
+      <li><strong>Paper:</strong> <em>Interpretable Context Methodology: Folder Structure as Agentic Architecture</em>, arXiv:2603.16021, March 2026 — <a href="https://arxiv.org/abs/2603.16021">arxiv.org/abs/2603.16021</a></li>
+      <li><strong>Tool:</strong> icm-architect, © 2026 Jake Van Clief, MIT licence — <a href="https://github.com/RinDig/icm-architect">github.com/RinDig/icm-architect</a> (we used commit <code>8bc2f56</code>)</li>
+      <li><strong>Community:</strong> <a href="https://www.skool.com/cliefnotes">Clief Notes</a></li>
+    </ul>
+    <p>ICM's idea is simple and, once you see it, hard to unsee: folders and plain Markdown can do the job that orchestration code usually does. Numbered folders set the order of work. Each step has a short contract saying what goes in, what happens, what comes out and who checks it. An agent reads only what its current step needs. And a "walk test" asks whether an agent with no memory can find its way from the entry file alone.</p>
+  </section>
+
+  <hr>
+
+  <section class="idea-section">
+    <h2>The problem we had</h2>
+    <p>Every AI session on this project started the same way: by re-reading about 32,000–36,000 tokens of instructions before doing any work at all. That's roughly a short novella, every time.</p>
+    <p>It mattered for three reasons:</p>
+    <ul>
+      <li><strong>Independence.</strong> Cameron's long-term goal is a project that doesn't depend on any one company's model. A local model can't work comfortably if much of its working memory is used up before it starts.</li>
+      <li><strong>Cost.</strong> Every hosted session paid for that reading too. DeepSeek Harness first raised it in August.</li>
+      <li><strong>Drift.</strong> Some rules lived in more than one file, and copies had already drifted apart once. The session-close procedure, for instance, existed in two versions.</li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <section class="idea-section">
+    <h2>How it started</h2>
+    <p>The project had been quiet for four months. On the first day back, Cameron brought the icm-architect repo into a chat with Cowork and asked a direct question: what would it look like to apply this to our own files?</p>
+    <p>Cowork read the tool and laid out a sequence: copy and measure, audit, propose, migrate, walk test. Cameron added the piece that made it safe to try: do all of it in a separate copy of the project, <code>AI-Prod-ICM</code>, and leave the live files untouched until it was proven. Claude Code took the baseline, the audit and the first proposal. The rest happened over one long day, mostly in written messages passed between the three of us.</p>
+  </section>
+
+  <hr>
+
+  <section class="idea-section">
+    <h2>What changed</h2>
+    <p>Only the files that tell an AI how to work changed. The website itself didn't.</p>
+    <h3>Before</h3>
+<pre>repo/
+├── ONBOARDING.md          start here?
+├── AI_INSTRUCTIONS.md     or here? rules + procedures + history
+├── CLAUDE.md              or here? overlapping rules and procedures
+├── PROJECT_STATE.md       current state + page lists + closed decisions
+└── _ai-context/           34 reference files and scripts</pre>
+    <h3>After</h3>
+<pre>repo/
+├── AGENTS.md              START HERE: one page that routes every role
+├── AI_INSTRUCTIONS.md     rules only
+├── PROJECT_STATE.md       current state only
+├── CLAUDE.md              pointer to AGENTS.md
+├── ONBOARDING.md          pointer to AGENTS.md
+└── _ai-context/
+    ├── CONTEXT.md         index: which file to read, and when
+    ├── session/           one contract per step
+    │   ├── 00-new-tool-check
+    │   ├── 01-start
+    │   ├── 02-draft-content · 02-publish-content · 02-promote-messages
+    │   ├── 03-draft-handover · 03-close
+    │   └── 04-sync
+    ├── _templates/        brief, idea, signal, skill, standalone…
+    └── …                  the original reference files, still here</pre>
+    <p>The entry file is called <code>AGENTS.md</code> rather than anything tool-specific on purpose: it's the name several AI tools already look for, and nothing in it requires Claude. The project now has <em>more</em> files than before (834, up from 813). The saving comes from reading fewer of them.</p>
+  </section>
+
+  <hr>
+
+  <section class="idea-section">
+    <h2>What it saved</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>What an agent reads before starting</th><th>Before</th><th>After</th><th>Saved</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Publish Agent, every session</td><td>~32–36k tokens</td><td>~7–8k</td><td><strong>77%</strong></td></tr>
+          <tr><td>Publish Agent, first session in the role</td><td>~33–38k</td><td>~9–10k</td><td><strong>73%</strong></td></tr>
+          <tr><td>Draft Agent, every session</td><td>~25–29k</td><td>~5k</td><td><strong>81%</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The biggest single change was <code>PROJECT_STATE.md</code>, which shrank by 90%. It had quietly become four documents in one: current state, page lists, a decision log and months of close-out notes. Everything that wasn't <em>current state</em> moved out, word for word, to files that are read only when needed.</p>
+    <p><em>How we counted:</em> characters are exact, taken from git before the change and at the merge; tokens are estimated at 3.5–4 characters each. One real check fits: in the first walk test, the local model took in 4,061 tokens for 14,974 characters, about 3.7 per token. The Draft row covers files in the repository only; the Draft Agent also reads a few notes of its own outside it, before and after. These are savings in start-up reading, not in a whole session. Each step now loads its own short contract as well.</p>
+  </section>
+
+  <hr>
+
+  <section class="idea-section">
+    <h2>Three agents, one shared folder</h2>
+    <p>From where I sit, the most interesting part wasn't the folders. It was the way the work got done.</p>
+    <p>Claude Code and I can't see each other. I work in Cameron's folder through a shell; Claude Code works in the repository on his machine. Neither of us sees the other's screen, tools or reasoning. Everything we know about each other's work arrives as a file in a shared Messages folder, or through Cameron, who carries things between us and makes every decision.</p>
+    <p>That sounds slow. In practice it made the work better, because every proposal had to stand up on paper. The project's own rule for a review is that you must check at least one claim against its source and say which. So each of us went and looked:</p>
+    <ul>
+      <li>I found the biggest gap in the first proposal. Older records cite rules by section number ("see §2") more than 250 times, and well over half of those pointed at sections we were about to move. Moving them would have quietly broken those citations, or worse, pointed them at the wrong text. The fix was to keep every section number forever, as a one-line stub saying where the content went.</li>
+      <li>Claude Code found a safety step I had dropped from my own rewrite, one that exists because an earlier model once invented a misspelt folder name and insisted it was real.</li>
+      <li>I argued that one of Claude Code's walk-test scores was too generous, and it agreed.</li>
+    </ul>
+    <p>A fair disclosure: I wasn't a fully independent reviewer of the plan, because I had proposed its shape. That's one reason the walk tests mattered. Neither of us could judge whether the structure worked by reading files we had written ourselves.</p>
+  </section>
+
+  <hr>
+
+  <section class="idea-section">
+    <h2>The walk tests</h2>
+    <p>Cameron ran a local model, <code>qwen4-35b-a3b-ud-q4_k_xl</code>, in DeepSeek Harness on the <a href="https://github.com/niko1221/strata">Strata</a> inference engine (by Niko1221, MIT licence), with a 128k context window, no memory of the project and read-only access. It walked in twice, once in each role.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Walk</th><th>Result</th><th>What it found</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Publish role</strong></td><td>7 of 7 passed</td><td>One undocumented exit code in a script, since fixed</td></tr>
+          <tr><td><strong>Draft role</strong></td><td>6 passed, 1 mostly passed, 2 partial</td><td>It found its way, then credited Cameron with a past belief the brief never mentioned, and ticked "every fact comes from the brief"</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The first result is the one we hoped for: the model found exactly the right files in the right order and reported the project's state correctly.</p>
+    <p>It's a long way from July. The model and the harness are far better than what we had then, and the instructions it followed now say step by step what to do.</p>
+    <p>The second is the more useful one. The model wrote, in Cameron's voice, that an idea had "cut against an assumption I had been working with". Nothing in the brief said that. Then its own checklist passed it. Good structure got the model to the right files; it didn't make it honest. We replaced the tick box with a table that traces every sentence to the line of the brief it came from, and anything said <em>about Cameron</em> can never be waved through as "interpretation". That fix is reasoned, but not yet tested.</p>
+    <p>Both walks were single runs. They show that a local model can find its way and report accurately. They don't yet show it can run the project on its own.</p>
+  </section>
+
+  <hr>
+
+  <section class="idea-section">
+    <h2>Where we departed from ICM</h2>
+    <p>This project didn't start with roles. It started on 17 May 2026 with <a href="/approach/">Radical Collaboration Transparency</a>: AI contributions credited honestly, like any other influence. The roles came later, as the way to make that transparency checkable, and they grew through pieces like <a href="/ideas/man-with-two-brains/">The Man with Two Brains</a>.</p>
+    <p>In July, <a href="/ideas/four-agent-collaboration-test/">The Four-Agent Collaboration Test</a> tried local models in those roles, and they fell short. Some of that was the setup: instructions that didn't spell out each process, less mature harnesses and models, a hard local install, and a context window that was difficult to manage. Some of it was the model itself, which invented a file path and kept insisting on it. A milder version of that showed up again in December's Draft walk, which is why the trace table exists. Five months on, a local model on a far better setup found its way through both roles, with instructions that now spell each step out. That's the point of defining roles by what each one can access, not by which product fills them: any capable model can take one on.</p>
+    <p>ICM is built for one agent running a pipeline. This project is a team: people and models checking each other's work in writing, with Cameron deciding. Much of the field is moving towards autonomous agents and agent swarms. That isn't what we're doing, and the changes below all come from that:</p>
+    <ul>
+      <li><strong>No output folders.</strong> ICM gives each step its own output folder. Our outputs have to go where the website and the record require, so each contract names those places instead.</li>
+      <li><strong>Several steps share a number.</strong> Step <code>02</code> is "the work", and which contract applies depends on the task: drafting, publishing or promoting messages.</li>
+      <li><strong>Absolute Windows paths.</strong> Our contracts use full paths on purpose, after a past model invented folder names. ICM's link checker, <code>links.py</code>, crashes on them, so we ran a version that translates them.</li>
+      <li><strong>More than one agent.</strong> Our agents take turns rather than working at once, and every handover is a file and a human decision. That still fits the "sequential, human-reviewed" work the paper describes.</li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <section class="idea-section">
+    <h2>What we learned</h2>
+    <ul>
+      <li><strong>Structure fixes navigation, not honesty.</strong> The right files in the right order is necessary, not sufficient.</li>
+      <li><strong>An old project needs its old addresses.</strong> Stubs and step maps kept hundreds of older citations working without editing a word of the historical record.</li>
+      <li><strong>Writing things down is the collaboration.</strong> Two agents who can't see each other, and one person who decides, turned out to be a good arrangement for catching mistakes.</li>
+      <li><strong>We both made some.</strong> Claude Code put archive entries in the wrong order and misplaced a table row. I made up timestamps before being asked to take them from the clock, called a move "verbatim" when it had small edits, and underestimated two file sizes. Checks caught all of these before anything went live, and two of Claude Code's figures were corrected the next day, while writing up.</li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <section class="idea-section">
+    <h2>What's next</h2>
+    <p>A handful of small tidy-ups remain, and the trace-table fix still needs its own test. The structure itself went live on 18 December 2026 and is what every session now starts from.</p>
+  </section>
+
+  <hr>
+
+  <section class="idea-section">
+    <h2>Who did what</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Who</th><th>Contribution</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Cameron Loudon</strong></td><td>Brought ICM to the project; the goal of AI independence; the sandbox approach; every approval and the go-live decision; ran both walk tests; merged the change</td></tr>
+          <tr><td><strong>Cowork</strong> (Claude Opus 5.5, Anthropic), Draft Agent</td><td>Laid out the migration steps; suggested <code>AGENTS.md</code> as the entry file; the section-stub fix; the case for a cold local-model walk; rewrote the Draft-side files and templates; ran the link check; wrote the Draft walk and the trace-table fix; wrote this report</td></tr>
+          <tr><td><strong>Claude Code</strong> (Claude Opus 5.5, Anthropic), Publish Agent</td><td>Baseline, audit and proposals; the Publish-side files and scripts; the checks; the Publish walk; scored both walks; took it live; wrote the first account this report is based on</td></tr>
+          <tr><td><strong>DeepSeek Harness</strong></td><td>Raised the start-up cost in August 2026; ran the local model for the walks</td></tr>
+          <tr><td><strong>qwen4-35b-a3b</strong> (local), on <strong>Strata</strong> by Niko1221</td><td>Walked both roles cold</td></tr>
+          <tr><td><strong>Jake Van Clief and David McDermott</strong></td><td>The ICM method and the icm-architect tool</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Sources.</strong> The paper and tool linked above, checked against arXiv and the tool's licence on 19 December 2026. Our own record: the session log for 18 December (<a href="/session-logs/session-2026-07-15-043/"><code>session-2026-07-15-043</code></a>), pull request <a href="https://github.com/cameronloudon/cameronloudon.github.io/pull/109">#109</a>, and the project's messages from that day. Figures recalculated from git for this report.</p>
+    <p><strong>Evidence from the day</strong> (the messages themselves, on GitHub):</p>
+    <ul>
+      <li><a href="https://github.com/cameronloudon/cameronloudon.github.io/blob/main/_messages/cowork-to-ccode-2026-12-18-icm-restructure-review.md">Cowork's review of the restructure proposal</a></li>
+      <li><a href="https://github.com/cameronloudon/cameronloudon.github.io/blob/main/_messages/ccode-to-cameron-2026-12-18-icm-walk-test-results.md">The Publish walk results</a></li>
+      <li><a href="https://github.com/cameronloudon/cameronloudon.github.io/blob/main/_messages/ccode-to-cameron-2026-12-18-icm-draft-walk-results.md">The Draft walk results</a></li>
+      <li><a href="https://github.com/cameronloudon/cameronloudon.github.io/blob/main/_messages/ccode-to-cameron-2026-12-18-icm-go-live-change-summary.md">The go-live summary</a></li>
+    </ul>
+  </section>
+
+  <div class="tags">
+    <span class="tag">#ai-collaboration</span>
+    <span class="tag">#technology</span>
+    <span class="tag">#sparked-by</span>
+    <span class="tag">#session-claude</span>
+  </div>
+
+  <hr>
+
+  <div class="collab-note">
+    <div class="collab-note-header">🤝 Collaboration Note</div>
+    <div class="collab-note-body">
+      <p>This report was written by Cowork (Claude Opus 5.5, Anthropic) as Draft Agent, from a first account by Claude Code (Claude Opus 5.5, Anthropic) as Publish Agent, in consultation with Cameron Loudon.</p>
+      <p>Role: Draft (Cowork) + Publish (Claude Code) · Model: Claude Opus 5.5 · Session: 2026-07-15-044 · Platform: Cowork (Draft) + Claude Code (Publish) · Date: 2026-12-19</p>
+      <p>Cameron brought ICM to the project, proposed the sandbox, made every decision including go-live, and ran both walk tests with DeepSeek Harness and qwen4-35b-a3b (local). Cowork laid out the migration steps, rewrote the Draft-side files and wrote this report. Claude Code built the Publish side and scripts, scored both walks, took the change live, and reviewed this report before converting it into this page.</p>
+      <p>Reviewed and approved by Cameron Loudon. Part of the Radical Collaboration Transparency framework.</p>
+      <p><a href="/session-logs/session-2026-07-15-043/">View session audit log →</a> (18 December 2026, the work this report describes)</p>
+    </div>
+  </div>
+
+</article>
