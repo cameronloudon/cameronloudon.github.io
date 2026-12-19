@@ -12,6 +12,6 @@
   1.
   2.
 - **Facts and sources:** (everything the draft may say: notes, quotes, links, files to read. The draft can say nothing about you — beliefs, history, reasons — that isn't written here.)
-- **Collaborator line:** [Model (Provider)]
+- **Collaborator line:** leave blank. The drafting model fills in its own model and provider, and marks anything it can't verify with `[ASK CAMERON: …]`.
 - **Tags:** (from the "Tag Taxonomy" section of `ai-content-creation-spec.md`)
 - **Anything else the Draft Agent should know:**
