@@ -4,7 +4,7 @@ title: "AI Content Creation Specification — cameronloudon.github.io"
 role: Publish
 wrapper: Claude Code
 identity: Opus 5.5
-generated: { by: Claude Code/Opus 5.5, at: 2026-12-20T05:22:46+10:00 }  # generated from wrapper:+identity:+commit-date - do not hand-edit
+generated: { by: Claude Code/Opus 5.5, at: 2026-12-20T05:24:11+10:00 }  # generated from wrapper:+identity:+commit-date - do not hand-edit
 aliases:
   - content creation spec
   - HTML authoring spec
@@ -534,7 +534,8 @@ This is non-negotiable. Do not omit it. Do not minimise it. Do not suggest Camer
 | `AGENTS.md` | Entry file for every agent — read first, every session |
 | `AI_INSTRUCTIONS.md` | Canonical AI-agnostic rules — roles, workflow, RCT, constraints |
 | `CLAUDE.md` | Claude Code specific — auto-loads for Claude Code sessions |
-| `PROJECT_STATE.md` | Current state — active branch, page inventory, open decisions |
+| `PROJECT_STATE.md` | Current state — active branch, next IDs, open decisions, who fills each role |
+| `_ai-context/page-inventory.md` | Every published page and collection entry, with status |
 | `_ai-context/rct-session-primer.md` | RCT framework, collab-note and session log formats |
 | `_ai-context/rct-validation-checklist.md` | Pre-publish checklist — run before every commit |
 | `_ai-context/single-ai-workflow.md` | Single-tool workflow — read if one AI is handling both Draft and Publish roles |
