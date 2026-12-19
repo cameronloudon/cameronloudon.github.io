@@ -38,8 +38,11 @@ refs:
 
 **Trimmed 2026-12-20** (generate-closeout-trim.ps1, threshold 1): session-85 through session-85 close-out paragraphs moved here from PROJECT_STATE.md. Sessions 86 stayed inline as the 1 most recent at the time of this trim.
 
+**Trimmed 2026-12-20** (generate-closeout-trim.ps1, threshold 1): session-86 through session-86 close-out paragraphs moved here from PROJECT_STATE.md. Sessions 87 stayed inline as the 1 most recent at the time of this trim.
+
 ---
 
+**Session-86 close-out (2026-12-20):** `session-2026-07-15-045.md` written to cover session-86's work: `system-architecture.md` brought into line with the ICM restructure, and the Auditor charter, its kickoff prompt and the content spec moved to the `AGENTS.md` entry path. Same reserved-ID-vs-actual-date pattern. This field advances past it now.
 **Session-85 close-out (2026-12-19):** `session-2026-07-15-044.md` written to cover session-85's work: 43 messages promoted (batch-41 and batch-42), the ICM report published at `/ideas/honey-i-shrunk-the-context/`, and #68's account of who brought ICM to the project corrected. Same reserved-ID-vs-actual-date pattern. Three messages are held in `AI-Working/Messages/` on purpose, by Cameron's decision. This field advances past it now.
 **Session-84 close-out (2026-12-18):** `session-2026-07-15-043.md` written to cover session-84's work, the first session after the four-month gap. Same reserved-ID-vs-actual-date pattern: the ID was reserved at session-83's close-out on 2026-08-19, and the work ran 2026-12-18. This is the first close run under `_ai-context/session/03-close.md` and the new `session-close.ps1`. This field advances past it now.
 **Session-83 close-out (2026-08-19):** `session-2026-07-15-042.md` written to cover session-83's actual work — same reserved-ID-vs-actual-date pattern as its predecessors; the ID was reserved at session-82's close-out on 2026-08-16, and session-83's real work (the Marketing OS/Buzz design review, Phase 0/1 execution, and the messages backlog promotion) ran 2026-08-19. This field advances past it now.

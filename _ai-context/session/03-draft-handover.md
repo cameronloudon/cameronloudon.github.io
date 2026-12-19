@@ -25,11 +25,18 @@ Then list both folders and confirm: present at the destination, absent from the 
 
 ---
 
+## Before approval: review by the Publish Agent
+
+If Cameron wants the Publish Agent's review before he approves, put a full copy of the draft in a `Messages\` file for it; the Publish Agent does not read `Drafts\`. Consensus happens there, and the final version is agreed between Cameron and the Draft Agent (Cameron's decision, 2026-12-20).
+
+---
+
 ## A. After Cameron approves the draft
 
 **Inputs:** the approved draft in `C:\Users\camer\Documents\AI\AI-Working\Drafts\`; its completed self-check (shown to Cameron at the approval step); the template `C:\Users\camer\Documents\AI\AI-Working\Prompts\publish-handoff-template.md`.
 
 **Process:**
+0. Search the approved draft for `[ASK CAMERON`. If any marker remains, stop and resolve it with Cameron first. A draft with a marker left in it never goes to Ready.
 1. Move the draft file from `C:\Users\camer\Documents\AI\AI-Working\Drafts\` to `C:\Users\camer\Documents\AI\AI-Working\Ready\`. Output the new file path.
 2. Before writing the handoff, list the contents of `C:\Users\camer\Documents\AI\AI-Working\Messages\` to confirm the folder exists. If the listing fails or returns an error: do not write, do not create a new folder, report the exact path you attempted to Cameron and stop.
 3. Output this line exactly before writing: "Writing handoff to: C:\Users\camer\Documents\AI\AI-Working\Messages\[filename]" — use the path from step 2, not a reconstructed one.

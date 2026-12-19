@@ -1,9 +1,9 @@
 ﻿{
-    "generated_at":  "2026-12-20T05:24:50+10:00",
-    "sessions_logged":  92,
+    "generated_at":  "2026-12-20T06:48:21+10:00",
+    "sessions_logged":  93,
     "articles_published":  17,
     "messages_archived":  680,
-    "open_decisions":  4,
+    "open_decisions":  3,
     "discussion_threads":  35,
     "tooling_scripts":  14,
     "independent_reviews":  1,
@@ -20,10 +20,6 @@
                        {
                            "decision":  "#66",
                            "text":  "A new AI tool joined the project, took one look at how much has to be re-read every single session, and proposed streamlining it. The first round of fixes — cleaning up duplicated content, automating the tedious parts of closing a session — is built and working; deciding how much further to take it is still open."
-                       },
-                       {
-                           "decision":  "#68",
-                           "text":  "The project\u0027s instruction files have been reorganised so any AI, including one running on Cameron\u0027s own computer, can find its way in from one short entry file, reading about a fifth of what it used to. A local model passed the walk test in both roles. What\u0027s left is updating a few pointers outside the site and testing one fix to how drafts are checked."
                        }
                    ],
     "recent_catches":  [
@@ -33,14 +29,14 @@
                                "description":  "the document describing how this whole system fits together had not been updated when the instruction files were reorganised, and it contained six older mistakes as well. One was a diagram of the Auditor\u0027s access that contradicted the Auditor\u0027s own charter."
                            },
                            {
+                               "date":  "2026-12-20",
+                               "session":  "2026-07-15-046",
+                               "description":  "a new rule told the drafting AI to mark any gap it couldn\u0027t fill, while an older rule said never to save a draft with anything unticked. Together they would have left an honest draft impossible to save. The review caught it before the new rule went live."
+                           },
+                           {
                                "date":  "2026-12-19",
                                "session":  "2026-07-15-044",
                                "description":  "the report on our own restructure blamed an earlier local model\u0027s failure only on its setup, when the page it linked to also recorded the model inventing a file path. Checking the draft against that page caught it before publication."
-                           },
-                           {
-                               "date":  "2026-08-16",
-                               "session":  "2026-07-15-040",
-                               "description":  "a filename that broke the index-completeness checker\u0027s own regex, caught live rather than assumed working, and a separate pre-existing gap in the wider `_messages/` corpus (43 files missing generated footers) surfaced by running the generator against the whole bundle instead of just the new batch."
                            },
                            {
                                "date":  "2026-08-16",
@@ -48,9 +44,9 @@
                                "description":  "three real bugs caught by actually running new code against live data before trusting it: a path-resolution mismatch between PowerShell\u0027s working directory and .NET\u0027s file APIs that silently wrote a stray file; a doubled blank line from an off-by-one in a text-insertion script; and a missing exit code that masked success as failure when scripts were composed together, which also turned out to be a latent bug in already-shipped code (`generate-stats-data.ps1`) that had simply never been exposed before."
                            },
                            {
-                               "date":  "2026-08-04",
-                               "session":  "2026-07-15-038",
-                               "description":  "Running the new stats-generation logic against live data caught two real bugs before they shipped: a PowerShell method overload that doesn\u0027t resolve on this version, and an empty list silently serializing to the wrong JSON shape — the same class of bug the page\u0027s own growth-history logic had already been built to avoid once before."
+                               "date":  "2026-08-16",
+                               "session":  "2026-07-15-040",
+                               "description":  "a filename that broke the index-completeness checker\u0027s own regex, caught live rather than assumed working, and a separate pre-existing gap in the wider `_messages/` corpus (43 files missing generated footers) surfaced by running the generator against the whole bundle instead of just the new batch."
                            }
                        ],
     "growth_history":  [

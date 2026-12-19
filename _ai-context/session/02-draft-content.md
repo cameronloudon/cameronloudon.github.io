@@ -29,6 +29,7 @@ refs:
 - Topic, framing, and all content come only from the brief. Do not derive topic, examples, or framing from this contract or any config file.
 - Every draft must declare `content_type`. Do not infer it — it must be stated in the brief.
 - If the brief is too thin for a section or a field, say so and ask Cameron. Do not fill the gap. Never state a belief, habit, assumption or experience of Cameron's that the brief does not give.
+- Leave every gap you can't fill as `[ASK CAMERON: what's missing]`, exactly that marker, so it can be found by search. Never write any other placeholder into the draft.
 
 ## Process
 
@@ -38,7 +39,7 @@ Follow these steps in order. Do not skip steps.
 2. Confirm the `content_type` from the brief (idea | signal | skill | standalone). If not stated, ask Cameron before proceeding.
 3. Before writing, list every section the brief requires. Each must map to a `## Section Heading` in your output. Write this list out explicitly — you will verify against it in the self-check.
 4. Copy the template for that `content_type` from `C:\Users\camer\Documents\AI\AI-Prod\_ai-context\_templates\` and fill it in. Base it only on facts in the brief.
-5. Complete the self-check below. Do not save until every item is ticked.
+5. Complete the self-check below. Do not save until every item is ticked. One exception: an item that can't be ticked only because of an `[ASK CAMERON: …]` marker stays unticked, with the reason beside it, and the draft may be saved to `Drafts\`. The gate in `03-draft-handover.md` keeps it out of `Ready\`.
 6. Before saving, list the contents of `C:\Users\camer\Documents\AI\AI-Working\Drafts\` to confirm the folder exists. If the listing fails or returns an error: do not write, do not create a new folder, report the exact path you attempted to Cameron and stop.
 7. Output this line exactly before writing: "Saving draft to: C:\Users\camer\Documents\AI\AI-Working\Drafts\[filename]" — use the path from step 6, not a reconstructed one.
 8. Save the draft to `C:\Users\camer\Documents\AI\AI-Working\Drafts\` using the filename from the brief.
@@ -109,7 +110,7 @@ REQUIRED FIELDS
 
 CONTENT
 [ ] Compare draft against the section list from step 3 — every section on that list is present
-[ ] Trace table shown (below): every body sentence traced to a brief line, or marked "interpretation"
+[ ] Trace table shown (below): every body sentence and the `description` traced to a brief line, or marked "interpretation"
 [ ] Written in Cameron's voice: direct, first person, specific
 [ ] No HTML tags anywhere in the output
 
@@ -123,7 +124,7 @@ TRACE — show this table with the draft, filled in, not just ticked:
 |---|---|
 |  |  |
 
-- One row per sentence of the body.
+- One row per sentence of the body, plus one row for the `description` field. The rule about Cameron applies there as well.
 - "Interpretation" is allowed for framing or connective wording; Cameron keeps, changes or cuts each one before approving.
 - A sentence that states something about Cameron — a belief, habit, assumption or experience — must trace to a brief line. It can never be marked "interpretation": cut it, or ask.
 
