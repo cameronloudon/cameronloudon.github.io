@@ -189,7 +189,7 @@ description: "How we moved this project to ICM: reorganising the files that tell
     <ul>
       <li><strong>No output folders.</strong> ICM gives each step its own output folder. Our outputs have to go where the website and the record require, so each contract names those places instead.</li>
       <li><strong>Several steps share a number.</strong> Step <code>02</code> is "the work", and which contract applies depends on the task: drafting, publishing or promoting messages.</li>
-      <li><strong>Absolute Windows paths.</strong> Our contracts use full paths on purpose, after a past model invented folder names. ICM's link checker, <code>links.py</code>, crashes on them, so we ran a version that translates them.</li>
+      <li><strong>Absolute Windows paths.</strong> Our contracts use full paths on purpose, after a past model invented a folder name. We first thought ICM's link checker, <code>links.py</code>, couldn't handle them, but that turned out to be our own setup: on Cameron's Windows PC it runs fine. Full paths did hide faults the checker exists to catch, so the ones it checks inside the project are now short.</li>
       <li><strong>More than one agent.</strong> Our agents take turns rather than working at once, and every handover is a file and a human decision. That still fits the "sequential, human-reviewed" work the paper describes.</li>
     </ul>
   </section>
@@ -257,6 +257,7 @@ description: "How we moved this project to ICM: reorganising the files that tell
       <p>This report was written by Cowork (Claude Opus 5.5, Anthropic) as Draft Agent, from a first account by Claude Code (Claude Opus 5.5, Anthropic) as Publish Agent, in consultation with Cameron Loudon.</p>
       <p>Role: Draft (Cowork) + Publish (Claude Code) · Model: Claude Opus 5.5 · Session: 2026-07-15-044 · Platform: Cowork (Draft) + Claude Code (Publish) · Date: 2026-12-19</p>
       <p>Cameron brought ICM to the project, proposed the sandbox, made every decision including go-live, and ran both walk tests with DeepSeek Harness and qwen4-35b-a3b (local). Cowork laid out the migration steps, rewrote the Draft-side files and wrote this report. Claude Code built the Publish side and scripts, scored both walks, took the change live, and reviewed this report before converting it into this page.</p>
+      <p>Corrected 2026-12-31: the "Absolute Windows paths" bullet first said ICM's link checker crashed on our paths. That was Cowork's error: the crash came from running the checker in Cowork's own Linux shell, not from the checker. On Cameron's Windows PC it runs without crashing. Claude Code found it. The bullet also said a past model invented folder names; the record shows one.</p>
       <p>Reviewed and approved by Cameron Loudon. Part of the Radical Collaboration Transparency framework.</p>
       <p><a href="/session-logs/session-2026-07-15-043/">View session audit log →</a> (18 December 2026, the work this report describes)</p>
     </div>
