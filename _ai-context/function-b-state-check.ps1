@@ -349,11 +349,85 @@ if (-not (Test-Path $archivePath)) {
 }
 
 # ------------------------------------------------------------------
+# CHECK 5 -- the pieces PROJECT_STATE.md was split into agree
+# ------------------------------------------------------------------
+# Added 2026-12-31 (Open Decision #66, "script verifies agreement across
+# pieces"; carries Cowork's requirement that every case it claims to catch
+# is shown to be caught). Two structural comparisons, lists only:
+#   5a. _ai-context/CONTEXT.md's index rows vs what is in _ai-context/
+#   5b. every decision number is either open (PROJECT_STATE.md) or
+#       archived (decisions-archive.md) -- never both, never neither
+# Whether two files' wording agrees stays out of scope, per .NOTES above.
+Write-Host "`n=== Check 5: Index and decision lists agree ===" -ForegroundColor Cyan
+
+$contextDir = Join-Path $RepoRoot "_ai-context"
+$indexPath = Join-Path $contextDir "CONTEXT.md"
+if (-not (Test-Path $indexPath)) {
+    Add-Finding "_ai-context/CONTEXT.md not found -- cannot verify Check 5a."
+} else {
+    $check5aBefore = $findings.Count
+    $indexText = Get-Content $indexPath -Raw -Encoding UTF8
+    # Only a row's first cell counts. A file that is merely mentioned in
+    # prose, or in another row's description, is not indexed.
+    $indexKeys = @([regex]::Matches($indexText, '(?m)^\|\s*`([^`]+)`') | ForEach-Object { $_.Groups[1].Value.TrimEnd('/') })
+    if ($indexKeys.Count -eq 0) {
+        Add-Finding "Found no index rows in _ai-context/CONTEXT.md -- its table format has likely changed."
+    } else {
+        $indexed = New-Object System.Collections.Generic.List[string]
+        foreach ($key in $indexKeys) {
+            # Outside the repo, so not checkable from here.
+            if ($key -like 'AI-Working/*') { continue }
+            # Scripts are listed by bare name; everything else from the root.
+            $relative = $key
+            if (-not (Test-Path -LiteralPath (Join-Path $RepoRoot $key))) { $relative = "_ai-context/$key" }
+            if (-not (Test-Path -LiteralPath (Join-Path $RepoRoot $relative))) {
+                Add-Finding "_ai-context/CONTEXT.md has a row for '$key' but nothing exists there."
+                continue
+            }
+            if ($indexed -contains $relative) {
+                Add-Finding "_ai-context/CONTEXT.md has more than one row for '$key'."
+            }
+            $indexed.Add($relative)
+        }
+        $onDisk = @(Get-ChildItem -LiteralPath $contextDir | Where-Object { $_.Name -ne 'CONTEXT.md' })
+        foreach ($item in $onDisk) {
+            if ($indexed -notcontains "_ai-context/$($item.Name)") {
+                Add-Finding "_ai-context/$($item.Name) exists but has no row in _ai-context/CONTEXT.md."
+            }
+        }
+        if ($findings.Count -eq $check5aBefore) {
+            Write-Host "  OK -- _ai-context/CONTEXT.md has a row for all $($onDisk.Count) items in _ai-context/, and no row points at nothing." -ForegroundColor Green
+        }
+    }
+}
+
+# A missing archive or NEXT_DECISION_NUMBER is already a finding in Check 2.
+if ($nextDecisionMatch.Success -and (Test-Path $check2Archive)) {
+    $check5bBefore = $findings.Count
+    $openNums = @([regex]::Matches($stateText, '(?m)^\|\s*(\d+)\s*\|') | ForEach-Object { [int]$_.Groups[1].Value })
+    $closedNums = @([regex]::Matches($check2ArchiveText, '(?m)^## Decision #(\d+)') | ForEach-Object { [int]$_.Groups[1].Value })
+    for ($n = 1; $n -lt $nextDecision; $n++) {
+        $openCount = @($openNums | Where-Object { $_ -eq $n }).Count
+        $closedCount = @($closedNums | Where-Object { $_ -eq $n }).Count
+        if ($openCount -gt 0 -and $closedCount -gt 0) {
+            Add-Finding "Decision #$n is open in PROJECT_STATE.md and also archived in decisions-archive.md."
+        } elseif ($openCount -eq 0 -and $closedCount -eq 0) {
+            Add-Finding "Decision #$n is in neither PROJECT_STATE.md's open table nor decisions-archive.md."
+        } elseif (($openCount + $closedCount) -gt 1) {
+            Add-Finding "Decision #$n is listed more than once in the same file."
+        }
+    }
+    if ($findings.Count -eq $check5bBefore) {
+        Write-Host "  OK -- decisions #1 to #$($nextDecision - 1) are each open or archived, never both." -ForegroundColor Green
+    }
+}
+
+# ------------------------------------------------------------------
 # REPORT
 # ------------------------------------------------------------------
 Write-Host "`n=== Summary ===" -ForegroundColor Cyan
 if ($findings.Count -eq 0) {
-    Write-Host "No drift found. All checked claims in PROJECT_STATE.md and page-inventory.md match actual repo state." -ForegroundColor Green
+    Write-Host "No drift found. All checked claims in PROJECT_STATE.md, page-inventory.md and CONTEXT.md match actual repo state." -ForegroundColor Green
 } else {
     Write-Host "$($findings.Count) finding(s):" -ForegroundColor Yellow
     $i = 1

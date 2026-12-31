@@ -165,12 +165,13 @@ flowchart LR
 
 Did not exist in this document's 2026-07-11 version — built session-56, ratified session-57 (2026-07-27) via the propose→review→cold-read-twice→ratify→commit process settled for this exact category of script (`decisions-archive.md` #59). Distinct from, and a precursor to, the Auditor's own cold-context judgment-layer work referenced in §9 below — Function B was split deliberately into a mechanical half (structural claims, checkable by a script) and a semantic half (contradictions between documents, requiring judgment) that stays cold-context by design, not something a script should attempt.
 
-`_ai-context/function-b-state-check.ps1` makes four checks, report-only, changing nothing:
+`_ai-context/function-b-state-check.ps1` makes five checks, report-only, changing nothing:
 
 1. **Active Branch** — `PROJECT_STATE.md`'s claimed branch against `git branch --show-current`.
 2. **Next decision number** — `NEXT_DECISION_NUMBER` must be higher than every number in the open-decisions table and `decisions-archive.md`. (Replaced the old session-log-list check on 2026-12-18; the session-log table is now generated from disk and covered by check 3.)
 3. **Page inventory** — six sections of `page-inventory.md` (`_ideas/`, `_signals/`, `_now/`, `_session-logs/`, `_audit-findings/`, `_messages/`) against disk. Five are compared row by row; `_messages/` is compared as a stated total, since its per-file detail lives in `_messages/index.md`.
 4. **Stats page** — the number of `whats_next` entries in `_data/stats.json` against the number of open decisions.
+5. **Index and decision lists** — every item in `_ai-context/` has a row in `CONTEXT.md` and every row points at something real; every decision number is either open in `PROJECT_STATE.md` or archived in `decisions-archive.md`, never both and never neither. Added 2026-12-31 (#66). It compares lists, not wording.
 
 Exit codes 0/1/2 (clean / script error / findings present). Runs at every session start (`session/01-start.md`, where each finding must be resolved or reported), at the end of a promotion batch, and at every session close through `session-close.ps1 -Phase Pre`, where its findings are advisory and do not stop the close.
 

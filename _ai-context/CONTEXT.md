@@ -74,7 +74,7 @@ The sync check in `session/01-start.md` compares each derivative against `AI_INS
 
 | Script | What it does | Run when |
 |---|---|---|
-| `function-b-state-check.ps1` | Report-only drift check, four checks: Active Branch, `NEXT_DECISION_NUMBER`, page inventory vs disk, Stats page "What's Next" vs open decisions | `session/01-start.md`; end of a promotion batch |
+| `function-b-state-check.ps1` | Report-only drift check, five checks: Active Branch, `NEXT_DECISION_NUMBER`, page inventory vs disk, Stats page "What's Next" vs open decisions, and this index and the decision lists vs what exists | `session/01-start.md`; end of a promotion batch |
 | `session-close.ps1` | Runs the close-out scripts in the enforced order (`-Phase Pre`, `-Phase Post`) | `session/03-close.md` |
 | `cascade-check.ps1` | Surfaces other entries that may need updating when an Open Decision changes | Whenever an Open Decision is touched |
 | `list-open-decisions.ps1` | Lists open decisions from `PROJECT_STATE.md` | On demand |
