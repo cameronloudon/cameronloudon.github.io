@@ -65,7 +65,7 @@ A second, rarer case: a `refs:` entry pointing at a file that was never git-trac
 
 ## 6. Update the record
 
-- **`_messages/index.md`** — a new `## Thread N` (or a new sub-group inside an existing thread, if the batch extends a day already partly promoted), one bullet per file: `[Title](./file.md) — \`type\` (from → to) → refs ...; one-line note`. Update the Gaps section's running paragraph with the batch number, file count, and the recount from §1.
+- **`_messages/index.md`** — a new `## Thread N` (or a new sub-group inside an existing thread, if the batch extends a day already partly promoted), one bullet per file: the file's title as a Markdown link to `./` plus its filename, then `— type (from → to) → refs ...; one-line note`, as in the existing entries. Update the Gaps section's running paragraph with the batch number, file count, and the recount from §1.
 - **`PROJECT_STATE.md`** — one row per promoted file in the `_messages/` bundle table (`| file | type | Batch-N backlog promotion, DATE (session-NN), Thread N — [rigor tier / full content read] |`), and a matching sentence in the running "X more added" paragraph a few lines above the table.
 - **Any correction** (a dropped ref, a fixed path, a constructed-not-copied frontmatter for a still-plain-header file) gets cited at the point it's recorded — what was wrong, what changed, why — not folded silently into a generic "promoted" note. This project's own citation-on-correction standard (`AI_INSTRUCTIONS.md` §8) applies here same as everywhere else.
 
