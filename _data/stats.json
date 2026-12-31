@@ -1,9 +1,9 @@
 ﻿{
-    "generated_at":  "2026-12-31T15:55:35+10:00",
-    "sessions_logged":  95,
+    "generated_at":  "2026-12-31T16:20:06+10:00",
+    "sessions_logged":  96,
     "articles_published":  17,
     "messages_archived":  699,
-    "open_decisions":  3,
+    "open_decisions":  2,
     "discussion_threads":  36,
     "tooling_scripts":  14,
     "independent_reviews":  1,
@@ -11,15 +11,11 @@
     "whats_next":  [
                        {
                            "decision":  "#56",
-                           "text":  "Deciding how the Auditor, the system that checks this project\u0027s own work, should be credited, and how far its own authority should extend if it\u0027s ever given more than a screen to write to."
+                           "text":  "Deciding how the Auditor, the system that checks this project\u0027s own work, should be credited, and whether it should ever be allowed to write files. A redesign of the Auditor itself is on this list too, and paused for now."
                        },
                        {
                            "decision":  "#64",
                            "text":  "A different AI model, on different software, has never actually tried to pick this project up cold and run it the way Claude Code does. The instructions are believed ready for that test — they just haven\u0027t been put in front of a stranger yet."
-                       },
-                       {
-                           "decision":  "#66",
-                           "text":  "A new AI tool joined the project, took one look at how much has to be re-read every single session, and proposed streamlining it. The first round of fixes — cleaning up duplicated content, automating the tedious parts of closing a session — is built and working; deciding how much further to take it is still open."
                        }
                    ],
     "recent_catches":  [
@@ -34,9 +30,9 @@
                                "description":  "a published page blamed another project\u0027s tool for a crash that came from our own setup. The page now says so, with the date it was corrected."
                            },
                            {
-                               "date":  "2026-12-20",
-                               "session":  "2026-07-15-045",
-                               "description":  "the document describing how this whole system fits together had not been updated when the instruction files were reorganised, and it contained six older mistakes as well. One was a diagram of the Auditor\u0027s access that contradicted the Auditor\u0027s own charter."
+                               "date":  "2026-12-31",
+                               "session":  "2026-07-15-049",
+                               "description":  "a new automatic check passed every test its author wrote, but a second AI spotted that it would also raise false alarms. The test for that failed, and the same flaw turned up in three older pieces of code."
                            },
                            {
                                "date":  "2026-12-20",
@@ -44,9 +40,9 @@
                                "description":  "a new rule told the drafting AI to mark any gap it couldn\u0027t fill, while an older rule said never to save a draft with anything unticked. Together they would have left an honest draft impossible to save. The review caught it before the new rule went live."
                            },
                            {
-                               "date":  "2026-12-19",
-                               "session":  "2026-07-15-044",
-                               "description":  "the report on our own restructure blamed an earlier local model\u0027s failure only on its setup, when the page it linked to also recorded the model inventing a file path. Checking the draft against that page caught it before publication."
+                               "date":  "2026-12-20",
+                               "session":  "2026-07-15-045",
+                               "description":  "the document describing how this whole system fits together had not been updated when the instruction files were reorganised, and it contained six older mistakes as well. One was a diagram of the Auditor\u0027s access that contradicted the Auditor\u0027s own charter."
                            }
                        ],
     "growth_history":  [

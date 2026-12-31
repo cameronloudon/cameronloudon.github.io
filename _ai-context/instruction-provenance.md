@@ -183,6 +183,19 @@ Not re-tested: the second case (reading a live session's own JSONL). If a future
 
 ---
 
+## Entry — `enforcement-basis.md`, Role Access table removed 2026-12-31
+
+**Why:** it was a second copy of `AI_INSTRUCTIONS.md` §3 and had drifted: it lacked the server access rules added the same day under Open Decision #69. Found during the #66 revisit; Cameron approved replacing it with a pointer. The table as it stood, verbatim:
+
+| Role | Access |
+|---|---|
+| Draft Agent | Read/write: `C:\Users\camer\Documents\AI\AI-Working\`; Read-only: AI-Prod, `AI-Prod-ICM\`, `Tools\` (added 2026-12-18, #68); No access: repo, GitHub |
+| Publish Agent | Read/write: repo; Read-only: AI-Working/Ready/; Write: AI-Working/Messages/ (per `.claude/settings.json`, previously omitted here); Read/write: `AI-Prod-ICM\`; Read-only: `Tools\` except Cameron-approved pinned updates (both added 2026-12-18, #68); Write: AI-Prod (sync only, post-merge); No access: AI-Working/Drafts/, AI-Working/Completed/ |
+| Review Agent | Read: documents provided by Cameron; if given file access, read-only on `AI-Prod-ICM\` and `Tools\` (added 2026-12-18, #68) |
+| Auditor *(charter ratified 2026-07-11; first genuine run 2026-07-19, see the Tool / Model / Runtime Matrix below)* | Read: AI-Prod mirror only, any document Cameron provides — **not** the live repo (`auditor-charter.md` §5). **Corrected 2026-12-18 (session-84):** this row still said "Read: repo (read-only)" and "not yet instantiated". The 2026-07-26 correction (Function A Finding 1) fixed `auditor-charter.md` §5 and `AI_INSTRUCTIONS.md` §3 but missed this row. Found by the ICM step-2 audit (`AI-Working/Messages/ccode-to-cameron-2026-12-18-icm-step2-audit.md` §4b). Write: its own `type: audit-finding` files, to its own designated workspace only (e.g. `AI-Auditor`) — never to `AI-Working`; `AI-Working/Audit/` populated only via Cameron's manual relay after his approval, promoted verbatim by the Publish Agent into git-tracked `_audit-findings/` from there; Never: repo writes, all of `AI-Working`, instruction files, GitHub. Write-access model tightened 2026-07-12 (Open Decision #53), superseding the 2026-07-11 path-scoped `AI-Working/Audit/` grant. Full charter: `_ai-context/auditor-charter.md`, ratified 2026-07-11 (session-29) | 
+
+---
+
 ## Appendix — Instruction File Index as of 2026-12-18
 
 Moved verbatim from `PROJECT_STATE.md` when `_ai-context/CONTEXT.md` replaced it. The "Notes" column is the history of each file; it is no longer maintained here. Kept for the record.

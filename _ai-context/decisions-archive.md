@@ -4,7 +4,7 @@ title: "Open Decisions Archive — cameronloudon.github.io"
 role: Publish
 wrapper: Claude Code
 identity: Opus 5.6
-generated: { by: Claude Code/Opus 5.6, at: 2026-12-31T15:41:25+10:00 }  # generated from wrapper:+identity:+commit-date - do not hand-edit
+generated: { by: Claude Code/Opus 5.6, at: 2026-12-31T16:17:53+10:00 }  # generated from wrapper:+identity:+commit-date - do not hand-edit
 aliases:
   - decisions archive
   - resolved open decisions
@@ -17,7 +17,7 @@ refs:
 **Last updated:** 2026-12-31
 **Purpose:** The full resolution narrative for every `PROJECT_STATE.md` Open Decision once it's resolved and no longer needs to be mandatory session-start reading. Until 2026-12-18 `PROJECT_STATE.md` kept a one-line stub per archived entry ("✓ Archived — see this file"); since then a closed row leaves that table completely. This file keeps the complete original text, unedited, moved verbatim rather than summarized. Cited the same way every decision always has been — by number, in prose, grepped — not by wikilink, since no decision has ever actually been the target of one (checked directly, zero hits across the whole `AI-Working/Messages/` corpus, versus 211 plain-text "#N" citations; see `AI-Working/Messages/cowork-to-ccode-2026-07-13-archive-granularity-pushback.md` and `ccode-to-cowork-2026-07-13-archive-granularity-settled.md`).
 
-**Genuinely open decisions are never here** — with one exception, superseded/merged entries, which also land here since they no longer need to be mandatory reading (#37, #53 below). They stay in `PROJECT_STATE.md` in full until resolved, superseded, or merged. **Currently open: #56, #64, #66.** (#47 archived 2026-07-26, closed on the strength of that day's confirming Function A run. **Corrected 2026-07-31, session-66:** this line previously read "#35, #38, #43, #48" — #38 and #43 were already archived by that point and the line was never updated when they moved; #56 and #57 were missing entirely. Caught while archiving #35 itself, not a separate pass — fixed here rather than left for a future drift check to find. **Corrected again 2026-08-02, session-72:** #57 was archived in session-67 (2026-07-31, see the entry below) but never removed from this line — the same drift class recurring one session after being named. #64 added, since it's genuinely open and postdates this line's last update. Caught while archiving #65, not a separate pass. **Corrected again 2026-08-04, session-78:** #48 removed — its own `PROJECT_STATE.md` row had said "✓ Ratified" since 2026-07-11, but this line kept counting it open because its one real remaining gap, an untested capture prompt, had never actually been closed until the first real pilot ran 2026-08-04 (sessions 76–77, see the entry above). Caught while checking "what's next" against the live table, not a scheduled drift pass — same recurring class, one more instance.)
+**Genuinely open decisions are never here** — with one exception, superseded/merged entries, which also land here since they no longer need to be mandatory reading (#37, #53 below). They stay in `PROJECT_STATE.md` in full until resolved, superseded, or merged. **Which decisions are open now:** `PROJECT_STATE.md`, Open Decisions. A hand-typed list stood here until 2026-12-31, last reading "#56, #64, #66". It went stale three times, and Check 5 of `function-b-state-check.ps1` now does its job. Its correction history, verbatim: (#47 archived 2026-07-26, closed on the strength of that day's confirming Function A run. **Corrected 2026-07-31, session-66:** this line previously read "#35, #38, #43, #48" — #38 and #43 were already archived by that point and the line was never updated when they moved; #56 and #57 were missing entirely. Caught while archiving #35 itself, not a separate pass — fixed here rather than left for a future drift check to find. **Corrected again 2026-08-02, session-72:** #57 was archived in session-67 (2026-07-31, see the entry below) but never removed from this line — the same drift class recurring one session after being named. #64 added, since it's genuinely open and postdates this line's last update. Caught while archiving #65, not a separate pass. **Corrected again 2026-08-04, session-78:** #48 removed — its own `PROJECT_STATE.md` row had said "✓ Ratified" since 2026-07-11, but this line kept counting it open because its one real remaining gap, an untested capture prompt, had never actually been closed until the first real pilot ran 2026-08-04 (sessions 76–77, see the entry above). Caught while checking "what's next" against the live table, not a scheduled drift pass — same recurring class, one more instance.)
 
 **Built 2026-07-13 (session-39), Open Decisions #34/#35 (token-burn structural problem) — full chain in `AI-Working/Messages/`:** `cowork-to-ccode-2026-07-13-token-burn-structural-problem.md` → `ccode-to-cowork-2026-07-13-token-burn-proposal.md` → her review → the granularity pushback (Cameron's direct read: file-per-decision was overkill) → settled here as one shared file, file-level OKF frontmatter only, no per-entry frontmatter.
 
@@ -618,6 +618,38 @@ On 2026-12-22 Cameron made Claude Code the manager of the project's server. Only
 | # | Item | Phase | Owner | Gate |
 |---|---|---|---|---|
 | 69 | Server work belongs to the Publish Agent role: Cameron's project server brought into the session cycle, the role table and the architecture document (Cameron, 2026-12-31) | 9 | Cameron decided: whichever tool fills the Publish role manages the server, and a tool new to the role needs Cameron's explicit permission before its first action there. Proposed by Claude Code, reviewed by Cowork, agreed, go-ahead given 2026-12-31. Built in session-88: `_ai-context/session/02-operate-server.md`, the credentials rule in `AI_INSTRUCTIONS.md` §6, `system-architecture.md` §5c, and routing. Cowork's matching lines for `draft-agent-config.md`, approved by Cameron the same day, are in too. **All parts built; still open only until Cameron confirms it closed.** The proposal thread stays in `AI-Working/Messages/` and is not promoted, because it discusses private server details | — |
+
+---
+
+## Decision #66 — Instruction-set redesign proposed by DeepSeek Harness
+
+In August 2026 DeepSeek Harness measured how much every session had to read before starting work, about 35-45k tokens, and proposed redesigning the instruction files. Discussion with Cameron and Cowork moved the aim from token cost to AI independence: no single tool or provider should be essential. Session-80 built the parts that were ready. The rest waited, first for design and then for the ICM restructure (#68).
+
+**Revisited 2026-12-31 (session-90), at Cameron's request, against what #68 had already done:**
+
+| Item | Outcome |
+|---|---|
+| Piece 3, a home for the file index and decision narrative | Delivered by #68: `CONTEXT.md`, this file and `instruction-provenance.md` |
+| Component A, one core file with role stubs | Delivered by #68: `AGENTS.md`, `AI_INSTRUCTIONS.md` and the session contracts |
+| Component C, a generated session-start pack | Dropped. It existed to avoid reading a `PROJECT_STATE.md` of about 85 KB, which is now under 9 KB |
+| DeepSeek Harness's config edit (`cordis.patch.yml`) | Not needed. It loaded this project's `AGENTS.md` unaided in all three December tests. **Which setting does this was not identified,** so look there first if it ever stops |
+| Script-verified agreement across the split files | Built: Check 5 of `function-b-state-check.ps1` |
+| The Auditor redesign, with Components F and H | Moved to #56, still paused |
+| Component G, a script that starts each session log | Left at "someday" in August, and not carried forward |
+
+**Start-up reading, Publish Agent's first session:** 127,828 bytes before #68 and 28,798 on 2026-12-31 before this work. Bytes, not measured tokens.
+
+**The negative-test requirement was met.** Cowork had required in August that the agreement check be shown to catch a real disagreement before anyone relied on it. It caught 16 of 16 deliberate faults. Cowork's review found that it would also have raised a false alarm on any other numbered table in `PROJECT_STATE.md`. That test failed on the first version and passes on the current one. The same flaw was fixed in Checks 2 and 4 and in `generate-stats-data.ps1`. Cowork reviewed the code but could not run it. The check compares lists; whether two files' wording agrees is still a reader's job (#59).
+
+**Also fixed:** an outdated copy of the role access table in `enforcement-basis.md`, and the hand-typed list of open decisions at the top of this file. Both are now pointers.
+
+**Decision: closed 2026-12-31 (session-90), by Cameron.** The Auditor redesign was paused until this work settled. That reason has now gone, but it stays paused until Cameron says otherwise.
+
+The full row from before 2026-12-18 is in the open-rows appendix below. **Row as it stood in `PROJECT_STATE.md` when closed, verbatim:**
+
+| # | Item | Phase | Owner | Gate |
+|---|---|---|---|---|
+| 66 | Instruction-set redesign proposed by DeepSeek Harness (2026-08-16), reframed from token cost to AI independence and no tool lock-in; scoped, sequenced plan in `AI-Working/Messages/ccode-to-deepseek-harness-2026-08-16-instruction-redesign-decisions.md` | 9 | Session-80 built the plan's "ready now" bucket. **Revisited 2026-12-31 (session-90) against #68:** Piece 3 and Component A were delivered by #68 (`CONTEXT.md`, the archives, `AGENTS.md` and the session contracts). Component C is dropped: it existed to avoid reading an 85 KB `PROJECT_STATE.md`, now under 9 KB. DeepSeek Harness's config edit is not needed: it loaded this project's `AGENTS.md` unaided in all three December tests. The Auditor redesign moved to #56, still paused. The script-verified-agreement check is built as Check 5 of `function-b-state-check.ps1`, with negative tests; Cowork reviewed it on 2026-12-31, supports closing, and its two code points and two extra tests are in. **Remaining:** Cameron's decision to close. Full row as it stood: `_ai-context/decisions-archive.md`, open-rows appendix | — |
 
 ---
 
