@@ -1,7 +1,7 @@
 # PROJECT_STATE.md
 
 **Last updated:** 2026-12-31
-**Updated by:** Claude Code (Publish Agent) — session-88 close-out: Open Decision #69 (server work) built and closed. The latest session log is `_session-logs/session-2026-07-15-047.md` (session-88).
+**Updated by:** Claude Code (Publish Agent) — Phase 2 state correction on PR #113's merge: opens session-89. The latest session log is `_session-logs/session-2026-07-15-047.md` (session-88).
 
 Current state only. Read it every session; update it at every session close. If this file and any other file conflict on current state, this file wins.
 
@@ -9,7 +9,7 @@ Current state only. Read it every session; update it at every session close. If 
 
 ## Active Branch
 
-`session-88` — branched from `main` at `fa5b3fd` (Merge pull request #112 from cameronloudon/session-87). Work finished: Open Decision #69 (server work) and the approved short-paths edit to `session/02-draft-content.md`. Waiting for Cameron's PR and merge.
+`session-89` — branched from `main` at `fcbab4a` (Merge pull request #113 from cameronloudon/session-88). No work started yet.
 Cameron merges to main. Do not commit directly to main.
 
 ---
