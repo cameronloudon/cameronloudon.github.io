@@ -32,7 +32,7 @@ The sync check in `session/01-start.md` compares each derivative against `AI_INS
 
 | File | What it is | Read when |
 |---|---|---|
-| `_ai-context/session/` | The session cycle as contracts (00 new tool, 01 start, 02 work, 03 close, 04 sync). `session/CONTEXT.md` shows it on one screen | Only the contract for your step |
+| `_ai-context/session/` | The session cycle as contracts (00 new tool, 01 start, 02 work, including server work, 03 close, 04 sync). `session/CONTEXT.md` shows it on one screen | Only the contract for your step |
 | `_ai-context/_templates/` | Starters: one per `content_type`, a brief, a Messages header, a Claude Code prompt | When the contract says copy one |
 
 ## Publishing and content
@@ -67,13 +67,14 @@ The sync check in `session/01-start.md` compares each derivative against `AI_INS
 | `_ai-context/auditor-kickoff-prompt.md` | Literal kickoff text for a Function A run | Immediately before starting one |
 | `_ai-context/cold-walk-isolation-safeguard.md` | How a cold-walk (Function A) run is verified as genuinely blank going in | When setting up a cold walk |
 | `_ai-context/system-architecture.md` | The Auditor's Function B baseline | Auditor drift runs; cold onboarding, alongside `PROJECT_STATE.md` |
+| `AI-Working/Server/SERVER_STATE.md` (outside the repo, private) | Current state of the project server, its change log and request register. Never copied into the repo | Server work only, through `session/02-operate-server.md` |
 | `_ai-context/enforcement-basis.md` | What enforces each rule: script, permission, or instruction only | When asking "what actually stops this?" |
 
 ## Scripts (PowerShell; run from the repo root as `.\_ai-context\<name>.ps1`)
 
 | Script | What it does | Run when |
 |---|---|---|
-| `function-b-state-check.ps1` | Report-only drift check: Active Branch, session-log table, page inventory vs disk | `session/01-start.md`; end of a promotion batch |
+| `function-b-state-check.ps1` | Report-only drift check, four checks: Active Branch, `NEXT_DECISION_NUMBER`, page inventory vs disk, Stats page "What's Next" vs open decisions | `session/01-start.md`; end of a promotion batch |
 | `session-close.ps1` | Runs the close-out scripts in the enforced order (`-Phase Pre`, `-Phase Post`) | `session/03-close.md` |
 | `cascade-check.ps1` | Surfaces other entries that may need updating when an Open Decision changes | Whenever an Open Decision is touched |
 | `list-open-decisions.ps1` | Lists open decisions from `PROJECT_STATE.md` | On demand |

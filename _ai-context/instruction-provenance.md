@@ -151,6 +151,20 @@ Not re-tested: the second case (reading a live session's own JSONL). If a future
 
 ---
 
+## Entries added 2026-12-31 — server work (Open Decision #69)
+
+## Entry — `AI_INSTRUCTIONS.md` §6, credentials
+
+**The clause:** "Before generating a key, password or token that grants ongoing access to anything, tell Cameron what it grants, where every copy will live, whether Cameron holds a durable copy, and how it is revoked."
+
+**Justifying record:** in August 2026 Claude Code generated an identity key for its own use on the server without a custody decision, while two credentials created the same day had one. The key no longer has any access. Recorded in the private server record's credential inventory.
+
+## Entry — `session/02-operate-server.md`, and the server entries in `AI_INSTRUCTIONS.md` §3
+
+**Justifying record:** Cameron made Claude Code the manager of the whole server on 2026-12-22, but only a private file said so. A review Cameron asked for on 2026-12-31 found no mention of the server in any agent-facing file, so a cold agent could not have found it. Cameron decided the same day that whichever tool fills the Publish role manages the server, with a permission gate for a tool new to the role; the gate answers Cowork's concern that server access should not pass silently to a new tool.
+
+---
+
 ## Appendix — Instruction File Index as of 2026-12-18
 
 Moved verbatim from `PROJECT_STATE.md` when `_ai-context/CONTEXT.md` replaced it. The "Notes" column is the history of each file; it is no longer maintained here. Kept for the record.

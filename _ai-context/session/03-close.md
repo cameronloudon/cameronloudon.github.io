@@ -15,6 +15,7 @@ refs:
   - ../check-messages-index-completeness.ps1
   - ../generate-stats-data.ps1
   - ../session-close.ps1
+  - ./02-operate-server.md
   - ./03-draft-handover.md
   - ./04-sync.md
 ---
@@ -49,9 +50,11 @@ The Publish Agent's own "is this done" judgment is not a reliable trigger for cl
    - Increment `NEXT_SESSION_LOG_ID`
    - Update `_ai-context/page-inventory.md` if any pages were added, changed, or removed
    - Update Open Decisions if any were resolved or newly raised. A resolved decision's row leaves the table; its narrative goes to `_ai-context/decisions-archive.md`. A new decision takes `NEXT_DECISION_NUMBER`, which then increments. For each Open Decision touched this way, first run `.\_ai-context\cascade-check.ps1 -DecisionNumber N` and review what it surfaces — a candidate flagged there may also need updating, may not; the script only surfaces, it doesn't decide. This step is mandatory whenever an Open Decision is patched or closed, not optional or memory-dependent.
+   - If the session touched the server, confirm its private record is up to date (`02-operate-server.md`, Outputs and Check), including refreshing any backup copy the record names.
    - Run `.\_ai-context\check-messages-index-completeness.ps1` and resolve any finding before proceeding. Mandatory at every session close, not conditional on whether `_messages/` changed this session.
 4. Write a session log to `_session-logs/` using the format in `_ai-context/rct-session-primer.md`
    - Filename: `session-YYYY-MM-DD-NNN.md` where NNN is the ID you read from `PROJECT_STATE.md` *before* incrementing
+   - A session that changed the server gets a log even if the repo didn't change. Logs are public: read it a second time for server addresses, account names, key details and weak points before committing.
 5. Run `.\_ai-context\generate-stats-data.ps1` and commit the resulting `_data/stats.json` update. Mandatory at every session close, not conditional on whether `_messages/` or `PROJECT_STATE.md` visibly changed — the public `/stats/` page reads this file directly and goes stale silently otherwise. **Must run after step 4, not before** — `sessions_logged` counts `_session-logs/*.md` files literally present on disk, so running this before the new log exists undercounts it by one, every time, silently.
 6. If content was published in this session, confirm the validation checklist in `_ai-context/rct-validation-checklist.md` was run.
 7. Sync check: if you made changes that affect `AI_INSTRUCTIONS.md` or a tool-specific derivative (`CLAUDE.md`, `draft-agent-config.md`), flag it to Cameron — do not let them drift.
@@ -82,5 +85,6 @@ Cameron has received both handshake messages, in order, and the commit containin
 - [[check-messages-index-completeness]]
 - [[generate-stats-data]]
 - [[session-close]]
+- [[02-operate-server]]
 - [[03-draft-handover]]
 - [[04-sync]]

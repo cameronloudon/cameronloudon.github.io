@@ -20,6 +20,10 @@
                        {
                            "decision":  "#66",
                            "text":  "A new AI tool joined the project, took one look at how much has to be re-read every single session, and proposed streamlining it. The first round of fixes — cleaning up duplicated content, automating the tedious parts of closing a session — is built and working; deciding how much further to take it is still open."
+                       },
+                       {
+                           "decision":  "#69",
+                           "text":  "The project runs a small server of its own, and until now the instructions never mentioned it. They do now: who may work on it, what needs asking first, and where its records are kept. What\u0027s left is finishing the matching rules for the drafting side."
                        }
                    ],
     "recent_catches":  [
