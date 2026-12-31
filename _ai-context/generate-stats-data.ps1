@@ -110,7 +110,14 @@ $messagesArchived = @(Get-ChildItem $messagesDir -Filter "*.md" -ErrorAction Sil
 $projectStatePath = Join-Path $RepoRoot "PROJECT_STATE.md"
 $archivePath = Join-Path $RepoRoot "_ai-context\decisions-archive.md"
 
-$tableNumbers = [regex]::Matches((Get-Content $projectStatePath -Raw -Encoding UTF8), '(?m)^\|\s*(\d+)\s*\|') |
+# Only the "## Open Decisions" section is read, so another numbered table in
+# the file is never counted (2026-12-31, Open Decision #66).
+$openSection = [regex]::Match((Get-Content $projectStatePath -Raw -Encoding UTF8), '(?ms)^## Open Decisions[ \t]*\r?$(.*?)(?=^## |\z)')
+if (-not $openSection.Success) {
+    Write-Output "FAILED: could not find the '## Open Decisions' heading in PROJECT_STATE.md."
+    exit 1
+}
+$tableNumbers = [regex]::Matches($openSection.Groups[1].Value, '(?m)^\|\s*(\d+)\s*\|') |
     ForEach-Object { [int]$_.Groups[1].Value } | Select-Object -Unique
 
 $archivedNumbers = [regex]::Matches((Get-Content $archivePath -Raw -Encoding UTF8), '(?m)^## Decision #(\d+)') |

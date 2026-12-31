@@ -11,15 +11,11 @@
     "whats_next":  [
                        {
                            "decision":  "#56",
-                           "text":  "Deciding how the Auditor, the system that checks this project\u0027s own work, should be credited, and how far its own authority should extend if it\u0027s ever given more than a screen to write to."
+                           "text":  "Deciding how the Auditor, the system that checks this project\u0027s own work, should be credited, and whether it should ever be allowed to write files. A redesign of the Auditor itself is on this list too, and paused for now."
                        },
                        {
                            "decision":  "#64",
                            "text":  "A different AI model, on different software, has never actually tried to pick this project up cold and run it the way Claude Code does. The instructions are believed ready for that test — they just haven\u0027t been put in front of a stranger yet."
-                       },
-                       {
-                           "decision":  "#66",
-                           "text":  "A new AI tool joined the project, took one look at how much has to be re-read every single session, and proposed streamlining it. The first round of fixes — cleaning up duplicated content, automating the tedious parts of closing a session — is built and working; deciding how much further to take it is still open."
                        }
                    ],
     "recent_catches":  [
