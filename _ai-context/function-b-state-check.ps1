@@ -58,6 +58,15 @@ function Add-Finding {
     $findings.Add($Text)
 }
 
+# Open decisions are read from the "## Open Decisions" section only, so a
+# numbered table anywhere else in the file is never taken for them. Used by
+# Checks 2, 4 and 5. Added 2026-12-31 (Open Decision #66; Cowork's review).
+$openSectionMatch = [regex]::Match($stateText, '(?ms)^## Open Decisions[ \t]*$(.*?)(?=^## |\z)')
+$openSectionText = $openSectionMatch.Groups[1].Value
+if (-not $openSectionMatch.Success) {
+    Add-Finding "Could not find the '## Open Decisions' heading in PROJECT_STATE.md -- Checks 2, 4 and 5 cannot read the open decisions."
+}
+
 # ------------------------------------------------------------------
 # CHECK 1 -- Active Branch claim vs actual git state
 # ------------------------------------------------------------------
@@ -128,7 +137,7 @@ if (-not $nextDecisionMatch.Success) {
     $check2ArchiveText = Get-Content $check2Archive -Raw -Encoding UTF8
     # Wrapped in @() so a single match still gives an array (PowerShell 5.1
     # unwraps single results; see Check 3's comments for the same bug family).
-    $usedNums = @(@([regex]::Matches($stateText, '(?m)^\|\s*(\d+)\s*\|') | ForEach-Object { [int]$_.Groups[1].Value }) +
+    $usedNums = @(@([regex]::Matches($openSectionText, '(?m)^\|\s*(\d+)\s*\|') | ForEach-Object { [int]$_.Groups[1].Value }) +
                   @([regex]::Matches($check2ArchiveText, '(?m)^## Decision #(\d+)') | ForEach-Object { [int]$_.Groups[1].Value }))
     if ($usedNums.Count -eq 0) {
         Add-Finding "Found no decision numbers in PROJECT_STATE.md or decisions-archive.md -- the table or archive format has likely changed."
@@ -334,7 +343,7 @@ if (-not (Test-Path $archivePath)) {
     Add-Finding "_data/stats.json not found at $statsDataPath -- cannot verify Check 4."
 } else {
     $archiveText = Get-Content $archivePath -Raw -Encoding UTF8
-    $tableNums = [regex]::Matches($stateText, '(?m)^\|\s*(\d+)\s*\|') | ForEach-Object { [int]$_.Groups[1].Value } | Select-Object -Unique
+    $tableNums = [regex]::Matches($openSectionText, '(?m)^\|\s*(\d+)\s*\|') | ForEach-Object { [int]$_.Groups[1].Value } | Select-Object -Unique
     $archivedNums = [regex]::Matches($archiveText, '(?m)^## Decision #(\d+)') | ForEach-Object { [int]$_.Groups[1].Value } | Select-Object -Unique
     $liveOpenCount = @($tableNums | Where-Object { $archivedNums -notcontains $_ }).Count
 
@@ -404,7 +413,7 @@ if (-not (Test-Path $indexPath)) {
 # A missing archive or NEXT_DECISION_NUMBER is already a finding in Check 2.
 if ($nextDecisionMatch.Success -and (Test-Path $check2Archive)) {
     $check5bBefore = $findings.Count
-    $openNums = @([regex]::Matches($stateText, '(?m)^\|\s*(\d+)\s*\|') | ForEach-Object { [int]$_.Groups[1].Value })
+    $openNums = @([regex]::Matches($openSectionText, '(?m)^\|\s*(\d+)\s*\|') | ForEach-Object { [int]$_.Groups[1].Value })
     $closedNums = @([regex]::Matches($check2ArchiveText, '(?m)^## Decision #(\d+)') | ForEach-Object { [int]$_.Groups[1].Value })
     for ($n = 1; $n -lt $nextDecision; $n++) {
         $openCount = @($openNums | Where-Object { $_ -eq $n }).Count
@@ -420,6 +429,8 @@ if ($nextDecisionMatch.Success -and (Test-Path $check2Archive)) {
     if ($findings.Count -eq $check5bBefore) {
         Write-Host "  OK -- decisions #1 to #$($nextDecision - 1) are each open or archived, never both." -ForegroundColor Green
     }
+} else {
+    Write-Host "  Decision lists skipped -- see Check 2's finding." -ForegroundColor Yellow
 }
 
 # ------------------------------------------------------------------
