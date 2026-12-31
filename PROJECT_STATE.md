@@ -1,7 +1,7 @@
 # PROJECT_STATE.md
 
-**Last updated:** 2026-12-20
-**Updated by:** Claude Code (Publish Agent) — session-87 close-out. The latest session log is `_session-logs/session-2026-07-15-046.md` (session-87).
+**Last updated:** 2026-12-31
+**Updated by:** Claude Code (Publish Agent) — session-88 close-out: Open Decision #69 (server work) built and closed. The latest session log is `_session-logs/session-2026-07-15-047.md` (session-88).
 
 Current state only. Read it every session; update it at every session close. If this file and any other file conflict on current state, this file wins.
 
@@ -9,19 +9,19 @@ Current state only. Read it every session; update it at every session close. If 
 
 ## Active Branch
 
-`session-87` — branched from `main` at `d9dc097` (Merge pull request #111 from cameronloudon/session-86). Work finished and closed out 2026-12-20; awaiting Cameron's PR and merge.
+`session-88` — branched from `main` at `fa5b3fd` (Merge pull request #112 from cameronloudon/session-87). Work finished: Open Decision #69 (server work) and the approved short-paths edit to `session/02-draft-content.md`. Waiting for Cameron's PR and merge.
 Cameron merges to main. Do not commit directly to main.
 
 ---
 
 ## Next Session Log ID
 
-`NEXT_SESSION_LOG_ID: 2026-07-15-047`
-`NEXT_DECISION_NUMBER: 69`
+`NEXT_SESSION_LOG_ID: 2026-07-15-048`
+`NEXT_DECISION_NUMBER: 70`
 
-**Session-87 close-out (2026-12-20):** `session-2026-07-15-046.md` written to cover session-87's work: the thin-brief trace test passed, its three drafting fixes applied, DeepSeek Harness added to the Matrix as a Draft Candidate, and Open Decision #68 closed. Two things follow from #68: #66 is due for its revisit, and an Auditor run is due after the restructure (`auditor-charter.md` §8), not yet scheduled. Same reserved-ID-vs-actual-date pattern. This field advances past it now.
+**Session-88 close-out (2026-12-31):** `session-2026-07-15-047.md` written to cover session-88's work: server work brought into the Publish Agent role, the session cycle and the architecture document (Open Decision #69, logged and closed); Cowork's short-paths edit applied; and a summary of the server work done since 2026-12-21, which had no session log. The Auditor run that #68 made due is on hold indefinitely by Cameron's decision (2026-12-31), and nothing waits for it. #66 is still due for its revisit. Same reserved-ID-vs-actual-date pattern. This field advances past it now.
 
-**Trimmed 2026-12-20** (generate-closeout-trim.ps1, threshold 1): session-86 through session-86 close-out paragraphs moved to _ai-context/session-closeout-archive.md. This field advances past them now.
+**Trimmed 2026-12-31** (generate-closeout-trim.ps1, threshold 1): session-87 through session-87 close-out paragraphs moved to _ai-context/session-closeout-archive.md. This field advances past them now.
 
 Older close-outs: `_ai-context/session-closeout-archive.md`. Every session log on disk: the generated table in `_ai-context/page-inventory.md`.
 

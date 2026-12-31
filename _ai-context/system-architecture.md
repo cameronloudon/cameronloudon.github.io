@@ -3,8 +3,8 @@ type: reference
 title: "System Architecture — cameronloudon.github.io and the AI Collaboration System"
 role: Publish
 wrapper: Claude Code
-identity: Opus 5.5
-generated: { by: Claude Code/Opus 5.5, at: 2026-12-20T05:20:48+10:00 }  # generated from wrapper:+identity:+commit-date - do not hand-edit
+identity: Opus 5.6
+generated: { by: Claude Code/Opus 5.6, at: 2026-12-31T15:29:53+10:00 }  # generated from wrapper:+identity:+commit-date - do not hand-edit
 aliases:
   - system architecture document
   - architecture reference
@@ -16,6 +16,7 @@ refs:
   - ../CLAUDE.md
   - ./CONTEXT.md
   - ./session/CONTEXT.md
+  - ./session/02-operate-server.md
   - ./page-inventory.md
   - ./enforcement-basis.md
   - ./auditor-charter.md
@@ -26,10 +27,11 @@ refs:
   - ./generate-stats-data.ps1
 ---
 
-**Last updated:** 2026-12-20 (session-86)
+**Last updated:** 2026-12-31 (session-88)
 **Status:** Full rewrite, superseding `AI-Working/Messages/audit-reference-standalone-2026-07-05.md` (the 2026-07-05 version, DeepSeek-audited — see Open Decision #28). That document was used as a structural template, not a binding one; sections, emphasis, and content have all changed where the system itself changed. This document is the prerequisite deliverable named in `auditor-charter.md` §7 — the Auditor's Function B (drift detection) verifies it against reality every run. Piloted as the first `_ai-context/` file to carry OKF frontmatter, per consensus with Cowork (`AI-Working/Messages/ccode-to-cowork-2026-07-11-okf-pilot-agreed.md`).
 **2026-07-31 update:** Cameron asked directly whether this document reflected everything built since. It didn't — two genuinely structural additions were missing, not fast-changing facts this document is designed to exclude. §5a (mechanical state verification) and §5b (the Stats data-generation pipeline) added; §5's own diagram and bullets extended to include `generate-index-entry.ps1`, built after this document's prior update and never folded in.
 **2026-12-20 update:** brought into line with the ICM restructure of 2026-12-18 (`decisions-archive.md` #68, PR #109), which this document had not been updated for. §4a (the session cycle) added; §6 (instruction file map) rewritten around `AGENTS.md`; §5a and §9 point to the files that left `PROJECT_STATE.md`. Older errors corrected in the same pass: §2's Auditor status and access, §4's and §6's enforcement claims, §5's audit-findings route and index-completeness gap, §5b's account of "What's Next", and §7's `index.html` rule. Section numbers are unchanged, because other files cite them.
+**2026-12-31 update:** the project server added (Open Decision #69): §5c is new, and §2, §4a and §9 now include it. The server had been in use since August 2026 without appearing here. Section numbers are unchanged.
 **Single-sourcing rule this document follows:** anything that changes often is cited, not restated. The active branch, open decisions and who fills each role live in `PROJECT_STATE.md`; published pages in `page-inventory.md`; the file list in `_ai-context/CONTEXT.md`. This document describes *structure*: what doesn't change every session, even when the specific facts inside that structure do.
 
 ---
@@ -54,10 +56,12 @@ flowchart LR
     A[Auditor<br/>cold, read-only] -.->|audit findings,<br/>own workspace| C
     DA -.->|reads| M
     A -.->|reads| M
+    PA -->|step 02, with<br/>Cameron's approval| SV[(Project server<br/>private network only)]
+    DSH[DeepSeek Harness<br/>server account only] -->|own container<br/>account only| SV
 ```
 
 - **Draft Agent** — drafts structured content only (no HTML, no frontmatter). Read/write on `AI-Working\` and, additively, `AI-Evidence\`; reads the repo through the `AI-Prod` mirror; no direct repo/git access.
-- **Publish Agent** — authors all HTML/frontmatter from Draft Agent content, commits, pushes, syncs the mirror after merge. Read/write on the repo; read-only on `AI-Working\Ready\`; read/write on `AI-Working\Messages\`; read on `AI-Working\Audit\`; additive write on `AI-Evidence\`.
+- **Publish Agent** — authors all HTML/frontmatter from Draft Agent content, commits, pushes, syncs the mirror after merge. Read/write on the repo; read-only on `AI-Working\Ready\`; read/write on `AI-Working\Messages\`; read on `AI-Working\Audit\`; additive write on `AI-Evidence\`. Also operates the project server and keeps its private record in `AI-Working\Server\` (§5c).
 - **Review Agent** — external, rotating, reviews documents Cameron provides. No standing access.
 - **Auditor** — cold, independent, read-only on the `AI-Prod` mirror and any document Cameron provides; not the live repo, so git-state checks are out of scope by design (`auditor-charter.md` §5). Writes only its own `type: audit-finding` reports, to its own workspace, never to `AI-Working`. Charter ratified 2026-07-11; first genuine run 2026-07-19 (`_audit-findings/`).
 
@@ -66,7 +70,7 @@ flowchart LR
 | Folder | What it is |
 |---|---|
 | `AI-Prod\` | Read-only mirror of `main`, written only by the post-merge sync |
-| `AI-Working\` | Live working area: `Drafts\` → `Ready\` → `Completed\`, plus `Messages\`, `Audit\`, `Protocols\` and `Prompts\` |
+| `AI-Working\` | Live working area: `Drafts\` → `Ready\` → `Completed\`, plus `Messages\`, `Audit\`, `Protocols\`, `Prompts\` and `Projects\`. `Server\` holds the private server record (§5c); the Draft Agent doesn't read it unless Cameron points to a file |
 | `AI-Evidence\` | Raw session logs, transcripts and action digests. Additive only; not in git |
 | `AI-Prod-ICM\` | Sandbox used to build and test the ICM restructure before it went live. Not a mirror, not kept in sync |
 | `Tools\` | Pinned third-party tools, read-only |
@@ -110,9 +114,11 @@ flowchart LR
     S0[00 new-tool check<br/>first time in a role only] --> S1[01 start]
     S1 --> S2P[02 publish content]
     S1 --> S2M[02 promote messages]
+    S1 --> S2S[02 operate server]
     S1 -->|no contract:<br/>discussion, review| S3
     S2P --> S3[03 close<br/>two-message handshake]
     S2M --> S3
+    S2S --> S3
     S3 -->|Cameron opens<br/>and merges PR| S4[04 sync]
     S4 -->|next session branch| S1
     D2[02 draft content] -->|Cameron approves| D3A[03 draft hand-over, A<br/>file to Ready/]
@@ -190,6 +196,31 @@ flowchart LR
 - **Refresh cadence: session-close**, run by `session-close.ps1 -Phase Post` after the session log exists, so the new log is counted — not a live backend, not a GitHub Action. Cameron's explicit direction, matching this project's general preference for the simplest mechanism that stays correct over an always-fresh one that adds infrastructure.
 - **What stays hand-written**: since 2026-08-04 the page's "What's Next" and "Caught and Fixed" sections are rendered from `_data/stats.json` rather than written into the page. The `whats_next` text is still written by hand; the script only checks that it has one entry per open decision, and fails if not. Catches are lifted from the "Caught and fixed (public)" lines in session logs, so their wording is authored too.
 
+## 5c. The project server
+
+A small Linux server of Cameron's, in use since August 2026 and brought into this document on 2026-12-31 (Open Decision #69). It is separate from the website: GitHub Pages builds and serves the site, and nothing on the server is part of that.
+
+```mermaid
+flowchart LR
+    C[Cameron] -->|requests and approvals| PA[Publish Agent<br/>on Cameron's PC]
+    DSH[DeepSeek Harness<br/>on Cameron's PC] -->|requests for anything<br/>outside its account| C
+    PA -->|whole server| SRV
+    DSH -->|own account only| DA
+    subgraph SRV[Project server, private network only]
+        BZ[Buzz]
+        DA[DSH's container account]
+    end
+    PA -->|updates after each change| REC[(AI-Working/Server/<br/>private record)]
+```
+
+- **What runs there:** Buzz, a self-hosted workspace for people and AI agents, and DSH's container account. No AI model runs on the server; the agents run on Cameron's PC and connect to it.
+- **Who controls what:** the Publish Agent operates everything outside DSH's account. DSH controls its own account and nothing else. DSH's requests for anything more go to Cameron, never directly to the Publish Agent.
+- **Permission gate:** server management belongs to the Publish role, whichever tool fills it. A tool new to the role asks Cameron's explicit permission before its first action there.
+- **Access:** Cameron's private network only. Nothing on the server is reachable from the public internet.
+- **Backups:** nightly. Details are in the private record.
+- **The live state is private.** `AI-Working\Server\SERVER_STATE.md` holds the addresses, credential inventory, open items, change log and request register. It stays out of this repo because the repo is public. How to work on the server: `session/02-operate-server.md`.
+- **Limit on auditing:** the Auditor reads only the mirror, so it can check that this section and the contract agree, not that the private record matches the server. The contract's pre-flight check covers that.
+
 ## 6. Instruction file map
 
 Restructured 2026-12-18 so an agent loads a small entry file and then only what its step needs.
@@ -244,6 +275,7 @@ Every file in `_ai-context/`, with its purpose: `_ai-context/CONTEXT.md` — not
 |---|---|
 | Active branch, next IDs, open decisions, who fills each role | `PROJECT_STATE.md` |
 | Published pages and session logs | `page-inventory.md` |
+| The project server: state, credentials, change log, requests | `AI-Working\Server\SERVER_STATE.md` (private, outside the repo) |
 | Instruction files and scripts | `_ai-context/CONTEXT.md` |
 | Role access | `AI_INSTRUCTIONS.md` §3 |
 | What enforces each boundary | `enforcement-basis.md` |
@@ -260,7 +292,7 @@ Duplicating any of these here would recreate the staleness risk this document ex
 
 ---
 
-*Prepared by the Publish Agent (Claude Code), full rewrite superseding the 2026-07-05 predecessor, decisions and scope confirmed by Cameron Loudon. 2026-07-11. Updated for the ICM restructure at Cameron's request, 2026-12-20.*
+*Prepared by the Publish Agent (Claude Code), full rewrite superseding the 2026-07-05 predecessor, decisions and scope confirmed by Cameron Loudon. 2026-07-11. Updated for the ICM restructure at Cameron's request, 2026-12-20, and for the project server, 2026-12-31.*
 
 ## Links
 <!-- generated from refs: - do not hand-edit -->
@@ -270,6 +302,7 @@ Duplicating any of these here would recreate the staleness risk this document ex
 - [[CLAUDE]]
 - [[CONTEXT]]
 - [[CONTEXT]]
+- [[02-operate-server]]
 - [[page-inventory]]
 - [[enforcement-basis]]
 - [[auditor-charter]]

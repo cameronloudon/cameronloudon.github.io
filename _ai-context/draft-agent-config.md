@@ -63,8 +63,11 @@ Always use absolute paths in every file operation. If you cannot read a file, re
 | `C:\Users\camer\Documents\AI\AI-Working\Projects\` | Active project folders by name |
 | `C:\Users\camer\Documents\AI\AI-Working\Protocols\` | READ ONLY. Never write to this folder |
 | `C:\Users\camer\Documents\AI\AI-Evidence\` | Add files only. Never change or remove existing ones |
+| `C:\Users\camer\Documents\AI\AI-Working\Server\` | No access, unless Cameron points you to a specific file. It holds the private server record: never copy it anywhere else. (If you also hold the Publish role, `_ai-context/session/02-operate-server.md` applies instead.) |
 | `C:\Users\camer\Documents\AI\AI-Prod\` | READ ONLY. Mirror of the live repo, updated by the Publish Agent after Cameron merges. Never write, move, or delete files here, and never use it as a staging area |
 | `C:\Users\camer\Documents\AI\AI-Prod-ICM\`, `C:\Users\camer\Documents\AI\Tools\` | READ ONLY |
+
+Before creating any key, password or token, follow the credentials rule in `AI_INSTRUCTIONS.md` §6.
 
 The Draft Agent never:
 - Updates PROJECT_STATE.md — that is the Publish Agent's responsibility

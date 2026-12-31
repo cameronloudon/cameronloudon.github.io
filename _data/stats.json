@@ -1,6 +1,6 @@
 ﻿{
-    "generated_at":  "2026-12-20T06:48:21+10:00",
-    "sessions_logged":  93,
+    "generated_at":  "2026-12-31T15:40:58+10:00",
+    "sessions_logged":  94,
     "articles_published":  17,
     "messages_archived":  680,
     "open_decisions":  3,
@@ -24,6 +24,11 @@
                    ],
     "recent_catches":  [
                            {
+                               "date":  "2026-12-31",
+                               "session":  "2026-07-15-047",
+                               "description":  "the project had been running a server of its own, but none of the instructions mentioned it. The AI doing the work knew about it only from its own memory, so a replacement would never have known it was there."
+                           },
+                           {
                                "date":  "2026-12-20",
                                "session":  "2026-07-15-045",
                                "description":  "the document describing how this whole system fits together had not been updated when the instruction files were reorganised, and it contained six older mistakes as well. One was a diagram of the Auditor\u0027s access that contradicted the Auditor\u0027s own charter."
@@ -42,11 +47,6 @@
                                "date":  "2026-08-16",
                                "session":  "2026-07-15-039",
                                "description":  "three real bugs caught by actually running new code against live data before trusting it: a path-resolution mismatch between PowerShell\u0027s working directory and .NET\u0027s file APIs that silently wrote a stray file; a doubled blank line from an off-by-one in a text-insertion script; and a missing exit code that masked success as failure when scripts were composed together, which also turned out to be a latent bug in already-shipped code (`generate-stats-data.ps1`) that had simply never been exposed before."
-                           },
-                           {
-                               "date":  "2026-08-16",
-                               "session":  "2026-07-15-040",
-                               "description":  "a filename that broke the index-completeness checker\u0027s own regex, caught live rather than assumed working, and a separate pre-existing gap in the wider `_messages/` corpus (43 files missing generated footers) surfaced by running the generator against the whole bundle instead of just the new batch."
                            }
                        ],
     "growth_history":  [
@@ -112,6 +112,12 @@
                            },
                            {
                                "date":  "2026-12-20",
+                               "count":  680,
+                               "commit":  null,
+                               "note":  null
+                           },
+                           {
+                               "date":  "2026-12-31",
                                "count":  680,
                                "commit":  null,
                                "note":  null

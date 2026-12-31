@@ -12,13 +12,14 @@ refs:
 
 **Who:** Draft Agent. **When:** only when a session's work is drafting a page for the site. Other Draft work (discussion, review, messages) goes from session start straight to close.
 **Next:** `session/03-draft-handover.md` once Cameron approves. **Hands off to:** the Publish Agent's `session/02-publish-content.md`, in a later session, via `AI-Working\Ready\`.
+**Paths:** paths starting `_ai-context/` are inside `C:\Users\camer\Documents\AI\AI-Prod\`. Expand them to the full path whenever you read a file.
 
 ---
 
 ## Inputs
 
-- The brief Cameron points you to, written from `C:\Users\camer\Documents\AI\AI-Prod\_ai-context\_templates\brief.md`, or pasted by Cameron in the same shape. Topic, framing, and all content come from the brief only.
-- The template for the brief's `content_type`, from `C:\Users\camer\Documents\AI\AI-Prod\_ai-context\_templates\` (`idea.md`, `signal.md`, `skill.md`, `standalone.md`).
+- The brief Cameron points you to, written from `_ai-context/_templates/brief.md` (reference), or pasted by Cameron in the same shape. Topic, framing, and all content come from the brief only.
+- The template for the brief's `content_type`, from `_ai-context/_templates/` (`idea.md`, `signal.md`, `skill.md`, `standalone.md`).
 - `_ai-context/ai-content-creation-spec.md`: the "Writing Voice and Style" and "Tag Taxonomy" sections only. Find them by heading; do not read the whole file. (Its "Content Templates" section is HTML for the Publish Agent; the template and the tables below already give you every field and section a draft needs.)
 
 ## Rules
@@ -38,7 +39,7 @@ Follow these steps in order. Do not skip steps.
 1. Read the draft brief Cameron points you to. Topic, framing, and all content come from the brief only.
 2. Confirm the `content_type` from the brief (idea | signal | skill | standalone). If not stated, ask Cameron before proceeding.
 3. Before writing, list every section the brief requires. Each must map to a `## Section Heading` in your output. Write this list out explicitly — you will verify against it in the self-check.
-4. Copy the template for that `content_type` from `C:\Users\camer\Documents\AI\AI-Prod\_ai-context\_templates\` and fill it in. Base it only on facts in the brief.
+4. Copy the template for that `content_type` from `_ai-context/_templates/` and fill it in. Base it only on facts in the brief.
 5. Complete the self-check below. Do not save until every item is ticked. One exception: an item that can't be ticked only because of an `[ASK CAMERON: …]` marker stays unticked, with the reason beside it, and the draft may be saved to `Drafts\`. The gate in `03-draft-handover.md` keeps it out of `Ready\`.
 6. Before saving, list the contents of `C:\Users\camer\Documents\AI\AI-Working\Drafts\` to confirm the folder exists. If the listing fails or returns an error: do not write, do not create a new folder, report the exact path you attempted to Cameron and stop.
 7. Output this line exactly before writing: "Saving draft to: C:\Users\camer\Documents\AI\AI-Working\Drafts\[filename]" — use the path from step 6, not a reconstructed one.

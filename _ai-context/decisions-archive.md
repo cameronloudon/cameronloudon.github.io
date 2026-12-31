@@ -3,8 +3,8 @@ type: reference
 title: "Open Decisions Archive — cameronloudon.github.io"
 role: Publish
 wrapper: Claude Code
-identity: Opus 5.5
-generated: { by: Claude Code/Opus 5.5, at: 2026-12-20T06:48:36+10:00 }  # generated from wrapper:+identity:+commit-date - do not hand-edit
+identity: Opus 5.6
+generated: { by: Claude Code/Opus 5.6, at: 2026-12-31T15:41:25+10:00 }  # generated from wrapper:+identity:+commit-date - do not hand-edit
 aliases:
   - decisions archive
   - resolved open decisions
@@ -14,7 +14,7 @@ refs:
   - ./system-architecture.md
 ---
 
-**Last updated:** 2026-12-20
+**Last updated:** 2026-12-31
 **Purpose:** The full resolution narrative for every `PROJECT_STATE.md` Open Decision once it's resolved and no longer needs to be mandatory session-start reading. Until 2026-12-18 `PROJECT_STATE.md` kept a one-line stub per archived entry ("✓ Archived — see this file"); since then a closed row leaves that table completely. This file keeps the complete original text, unedited, moved verbatim rather than summarized. Cited the same way every decision always has been — by number, in prose, grepped — not by wikilink, since no decision has ever actually been the target of one (checked directly, zero hits across the whole `AI-Working/Messages/` corpus, versus 211 plain-text "#N" citations; see `AI-Working/Messages/cowork-to-ccode-2026-07-13-archive-granularity-pushback.md` and `ccode-to-cowork-2026-07-13-archive-granularity-settled.md`).
 
 **Genuinely open decisions are never here** — with one exception, superseded/merged entries, which also land here since they no longer need to be mandatory reading (#37, #53 below). They stay in `PROJECT_STATE.md` in full until resolved, superseded, or merged. **Currently open: #56, #64, #66.** (#47 archived 2026-07-26, closed on the strength of that day's confirming Function A run. **Corrected 2026-07-31, session-66:** this line previously read "#35, #38, #43, #48" — #38 and #43 were already archived by that point and the line was never updated when they moved; #56 and #57 were missing entirely. Caught while archiving #35 itself, not a separate pass — fixed here rather than left for a future drift check to find. **Corrected again 2026-08-02, session-72:** #57 was archived in session-67 (2026-07-31, see the entry below) but never removed from this line — the same drift class recurring one session after being named. #64 added, since it's genuinely open and postdates this line's last update. Caught while archiving #65, not a separate pass. **Corrected again 2026-08-04, session-78:** #48 removed — its own `PROJECT_STATE.md` row had said "✓ Ratified" since 2026-07-11, but this line kept counting it open because its one real remaining gap, an untested capture prompt, had never actually been closed until the first real pilot ran 2026-08-04 (sessions 76–77, see the entry above). Caught while checking "what's next" against the live table, not a scheduled drift pass — same recurring class, one more instance.)
@@ -598,6 +598,26 @@ Cameron brought icm-architect (RinDig, MIT; Interpretable Context Methodology, a
 | # | Item | Phase | Owner | Gate |
 |---|---|---|---|---|
 | 68 | Cameron brought **icm-architect** to the project and asked what applying it would look like; Cowork laid out the steps (corrected 2026-12-19, session-85: this row said "Cowork proposed using icm-architect"; confirmed by Cameron). The decision: use **icm-architect** (RinDig, MIT, arXiv:2603.16021 — Interpretable Context Methodology) to restructure the agent-facing files (the root `.md` files, `_ai-context/`, `PROJECT_STATE.md`'s own organization — not the Jekyll website) into an ICM workspace: a small `AGENTS.md` entry file under ~60 lines, a contract per working step, and a "walk test" (a memory-less agent must orient from the entry file plus at most two more reads) | 9 | Session-84, 2026-12-18: icm-architect pinned in `Tools\` (reference only, scripts not run); sandbox `AI-Prod-ICM` created; baseline, audit, proposal v2 with Cowork's review, and Cowork's Draft-side drafts done (`AI-Working/Messages/`, 2026-12-18). Cameron approved v2; step 4 (migration in the sandbox) done. Step 5 done: cold walks by a local model (qwen4-35b-a3b in DeepSeek Harness) passed the Publish route 7/7 and the Draft route 6 of 9, with 1 mostly and 2 partial (route and template sound; the draft added framing not in the brief, and its self-check passed it); `links.py` and the §N citation check were run, and their fixes applied. Results in `AI-Working/Messages/ccode-to-cameron-2026-12-18-icm-*walk-results.md`. Cowork's drafting fixes from the Draft walk (a sentence-to-brief trace table, brief eyebrow fields, a shorter spec reading) were applied 2026-12-18. **Applied to the repo on session-84** (Cameron's go-live decision, 2026-12-18; 25 items, listed in `AI-Working/Messages/ccode-to-cameron-2026-12-18-icm-go-live-change-summary.md`), merged as PR #109. The messages are promoted (`_messages/` Thread 34) and the report is published at `/ideas/honey-i-shrunk-the-context/` (session-85, 2026-12-19). Session-86 (2026-12-20) updated the documents the restructure had missed: `system-architecture.md`, the Auditor charter and kickoff prompt, and the content spec. The charter (§8) calls for an Auditor run after major structural change; not yet scheduled. The trace fix was tested with a deliberately thin brief on 2026-12-20 and passed 6 of 6 (one pass, in conditions where the model could tell it was being tested, because it had read this row). DeepSeek Harness entered the Matrix as a Draft Candidate the same day. Two of the pointer updates outside the repo are done: `Protocols\draft-agent-config.md` and `Protocols\cowork-memory-backup.md`. `cowork-conventions.md` was replaced on 2026-12-18. Three drafting fixes from the trace test were applied on session-87 (an `[ASK CAMERON: …]` marker for gaps with a check before `Ready\`, tracing the `description` field, and the brief's Collaborator line), with a section on how the Publish Agent reviews a draft. **Still open before this closes:** Cowork's project instructions, which are Cameron's edit in the Claude project settings. Then revisit #66. Tracked separately from #66 by Cameron's decision; revisit #66 once this closes | — |
+
+---
+
+## Decision #69 — Server work belongs to the Publish Agent role
+
+On 2026-12-22 Cameron made Claude Code the manager of the project's server. Only a private file recorded it. On 2026-12-31 Cameron asked whether the project was still ICM compliant and its documentation current, and the review found that no agent-facing file mentioned the server. A cold agent starting at `AGENTS.md` could not have found it, and `system-architecture.md` left it out.
+
+**Proposed by Claude Code and reviewed by Cowork the same day.** Cowork supported it with changes: a permission gate, less operational detail in public files, two lines in `draft-agent-config.md` that the proposal had wrongly said was unaffected, and no default access for the Draft Agent. Cowork first suggested granting server access to a named tool. Cameron decided instead that whichever tool fills the Publish role manages the server, and that a tool new to the role needs Cameron's explicit permission before its first action there.
+
+**Built in session-88:** `session/02-operate-server.md`; the role table and the credentials rule in `AI_INSTRUCTIONS.md` §3 and §6; routing in `AGENTS.md`, `session/CONTEXT.md` and `_ai-context/CONTEXT.md`; `session/00-new-tool-check.md` and `session/03-close.md`; `system-architecture.md` §5c; `enforcement-basis.md`; `draft-agent-config.md`. The live server record stays private, outside the repo, because the repo is public.
+
+**The proposal thread is not promoted to `_messages/`, on purpose:** it discusses private server details. This entry and session log 047 are the public record.
+
+**Decision: closed 2026-12-31 (session-88), by Cameron.** Not tested: whether a cold agent can follow the new contract. That is a job for an Auditor run, which is on hold indefinitely by Cameron's decision.
+
+**Row as it stood in `PROJECT_STATE.md` when closed, verbatim:**
+
+| # | Item | Phase | Owner | Gate |
+|---|---|---|---|---|
+| 69 | Server work belongs to the Publish Agent role: Cameron's project server brought into the session cycle, the role table and the architecture document (Cameron, 2026-12-31) | 9 | Cameron decided: whichever tool fills the Publish role manages the server, and a tool new to the role needs Cameron's explicit permission before its first action there. Proposed by Claude Code, reviewed by Cowork, agreed, go-ahead given 2026-12-31. Built in session-88: `_ai-context/session/02-operate-server.md`, the credentials rule in `AI_INSTRUCTIONS.md` §6, `system-architecture.md` §5c, and routing. Cowork's matching lines for `draft-agent-config.md`, approved by Cameron the same day, are in too. **All parts built; still open only until Cameron confirms it closed.** The proposal thread stays in `AI-Working/Messages/` and is not promoted, because it discusses private server details | — |
 
 ---
 
