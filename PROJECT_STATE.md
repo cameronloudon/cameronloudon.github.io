@@ -1,7 +1,7 @@
 # PROJECT_STATE.md
 
 **Last updated:** 2026-12-31
-**Updated by:** Claude Code (Publish Agent) — Phase 2 state correction on PR #113's merge: opens session-89. The latest session log is `_session-logs/session-2026-07-15-047.md` (session-88).
+**Updated by:** Claude Code (Publish Agent) — session-89 close-out. The latest session log is `_session-logs/session-2026-07-15-048.md` (session-89).
 
 Current state only. Read it every session; update it at every session close. If this file and any other file conflict on current state, this file wins.
 
@@ -9,19 +9,19 @@ Current state only. Read it every session; update it at every session close. If 
 
 ## Active Branch
 
-`session-89` — branched from `main` at `fcbab4a` (Merge pull request #113 from cameronloudon/session-88). No work started yet.
+`session-89` — branched from `main` at `fcbab4a` (Merge pull request #113 from cameronloudon/session-88). Work complete; waiting for Cameron's PR and merge.
 Cameron merges to main. Do not commit directly to main.
 
 ---
 
 ## Next Session Log ID
 
-`NEXT_SESSION_LOG_ID: 2026-07-15-048`
+`NEXT_SESSION_LOG_ID: 2026-07-15-049`
 `NEXT_DECISION_NUMBER: 70`
 
-**Session-88 close-out (2026-12-31):** `session-2026-07-15-047.md` written to cover session-88's work: server work brought into the Publish Agent role, the session cycle and the architecture document (Open Decision #69, logged and closed); Cowork's short-paths edit applied; and a summary of the server work done since 2026-12-21, which had no session log. The Auditor run that #68 made due is on hold indefinitely by Cameron's decision (2026-12-31), and nothing waits for it. #66 is still due for its revisit. Same reserved-ID-vs-actual-date pattern. This field advances past it now.
+**Session-89 close-out (2026-12-31):** `session-2026-07-15-048.md` written to cover session-89's work: the `links.py` bullet on the published ICM report corrected; 19 messages promoted (batch-43, Thread 35); and three edits approved on 2026-12-20 applied, including a `links.py` run at session close. #66 is still due for its revisit. Same reserved-ID-vs-actual-date pattern. This field advances past it now.
 
-**Trimmed 2026-12-31** (generate-closeout-trim.ps1, threshold 1): session-87 through session-87 close-out paragraphs moved to _ai-context/session-closeout-archive.md. This field advances past them now.
+**Trimmed 2026-12-31** (generate-closeout-trim.ps1, threshold 1): session-88 through session-88 close-out paragraphs moved to _ai-context/session-closeout-archive.md. This field advances past them now.
 
 Older close-outs: `_ai-context/session-closeout-archive.md`. Every session log on disk: the generated table in `_ai-context/page-inventory.md`.
 

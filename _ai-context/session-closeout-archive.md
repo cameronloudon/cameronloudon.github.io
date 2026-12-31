@@ -42,8 +42,11 @@ refs:
 
 **Trimmed 2026-12-31** (generate-closeout-trim.ps1, threshold 1): session-87 through session-87 close-out paragraphs moved here from PROJECT_STATE.md. Sessions 88 stayed inline as the 1 most recent at the time of this trim.
 
+**Trimmed 2026-12-31** (generate-closeout-trim.ps1, threshold 1): session-88 through session-88 close-out paragraphs moved here from PROJECT_STATE.md. Sessions 89 stayed inline as the 1 most recent at the time of this trim.
+
 ---
 
+**Session-88 close-out (2026-12-31):** `session-2026-07-15-047.md` written to cover session-88's work: server work brought into the Publish Agent role, the session cycle and the architecture document (Open Decision #69, logged and closed); Cowork's short-paths edit applied; and a summary of the server work done since 2026-12-21, which had no session log. The Auditor run that #68 made due is on hold indefinitely by Cameron's decision (2026-12-31), and nothing waits for it. #66 is still due for its revisit. Same reserved-ID-vs-actual-date pattern. This field advances past it now.
 **Session-87 close-out (2026-12-20):** `session-2026-07-15-046.md` written to cover session-87's work: the thin-brief trace test passed, its three drafting fixes applied, DeepSeek Harness added to the Matrix as a Draft Candidate, and Open Decision #68 closed. Two things follow from #68: #66 is due for its revisit, and an Auditor run is due after the restructure (`auditor-charter.md` §8), not yet scheduled. Same reserved-ID-vs-actual-date pattern. This field advances past it now.
 **Session-86 close-out (2026-12-20):** `session-2026-07-15-045.md` written to cover session-86's work: `system-architecture.md` brought into line with the ICM restructure, and the Auditor charter, its kickoff prompt and the content spec moved to the `AGENTS.md` entry path. Same reserved-ID-vs-actual-date pattern. This field advances past it now.
 **Session-85 close-out (2026-12-19):** `session-2026-07-15-044.md` written to cover session-85's work: 43 messages promoted (batch-41 and batch-42), the ICM report published at `/ideas/honey-i-shrunk-the-context/`, and #68's account of who brought ICM to the project corrected. Same reserved-ID-vs-actual-date pattern. Three messages are held in `AI-Working/Messages/` on purpose, by Cameron's decision. This field advances past it now.

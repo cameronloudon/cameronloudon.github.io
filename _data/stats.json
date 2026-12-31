@@ -1,10 +1,10 @@
 ﻿{
-    "generated_at":  "2026-12-31T15:40:58+10:00",
-    "sessions_logged":  94,
+    "generated_at":  "2026-12-31T15:55:35+10:00",
+    "sessions_logged":  95,
     "articles_published":  17,
-    "messages_archived":  680,
+    "messages_archived":  699,
     "open_decisions":  3,
-    "discussion_threads":  35,
+    "discussion_threads":  36,
     "tooling_scripts":  14,
     "independent_reviews":  1,
     "gibberish_decoded":  0,
@@ -29,6 +29,11 @@
                                "description":  "the project had been running a server of its own, but none of the instructions mentioned it. The AI doing the work knew about it only from its own memory, so a replacement would never have known it was there."
                            },
                            {
+                               "date":  "2026-12-31",
+                               "session":  "2026-07-15-048",
+                               "description":  "a published page blamed another project\u0027s tool for a crash that came from our own setup. The page now says so, with the date it was corrected."
+                           },
+                           {
                                "date":  "2026-12-20",
                                "session":  "2026-07-15-045",
                                "description":  "the document describing how this whole system fits together had not been updated when the instruction files were reorganised, and it contained six older mistakes as well. One was a diagram of the Auditor\u0027s access that contradicted the Auditor\u0027s own charter."
@@ -42,11 +47,6 @@
                                "date":  "2026-12-19",
                                "session":  "2026-07-15-044",
                                "description":  "the report on our own restructure blamed an earlier local model\u0027s failure only on its setup, when the page it linked to also recorded the model inventing a file path. Checking the draft against that page caught it before publication."
-                           },
-                           {
-                               "date":  "2026-08-16",
-                               "session":  "2026-07-15-039",
-                               "description":  "three real bugs caught by actually running new code against live data before trusting it: a path-resolution mismatch between PowerShell\u0027s working directory and .NET\u0027s file APIs that silently wrote a stray file; a doubled blank line from an off-by-one in a text-insertion script; and a missing exit code that masked success as failure when scripts were composed together, which also turned out to be a latent bug in already-shipped code (`generate-stats-data.ps1`) that had simply never been exposed before."
                            }
                        ],
     "growth_history":  [
@@ -118,7 +118,7 @@
                            },
                            {
                                "date":  "2026-12-31",
-                               "count":  680,
+                               "count":  699,
                                "commit":  null,
                                "note":  null
                            }
