@@ -1,7 +1,7 @@
 # PROJECT_STATE.md
 
 **Last updated:** 2026-12-31
-**Updated by:** Claude Code (Publish Agent) — session-88 close-out: Open Decision #69 (server work) built and closed. The latest session log is `_session-logs/session-2026-07-15-047.md` (session-88).
+**Updated by:** Claude Code (Publish Agent) — session-89 close-out. The latest session log is `_session-logs/session-2026-07-15-048.md` (session-89).
 
 Current state only. Read it every session; update it at every session close. If this file and any other file conflict on current state, this file wins.
 
@@ -9,19 +9,19 @@ Current state only. Read it every session; update it at every session close. If 
 
 ## Active Branch
 
-`session-88` — branched from `main` at `fa5b3fd` (Merge pull request #112 from cameronloudon/session-87). Work finished: Open Decision #69 (server work) and the approved short-paths edit to `session/02-draft-content.md`. Waiting for Cameron's PR and merge.
+`session-89` — branched from `main` at `fcbab4a` (Merge pull request #113 from cameronloudon/session-88). Work complete; waiting for Cameron's PR and merge.
 Cameron merges to main. Do not commit directly to main.
 
 ---
 
 ## Next Session Log ID
 
-`NEXT_SESSION_LOG_ID: 2026-07-15-048`
+`NEXT_SESSION_LOG_ID: 2026-07-15-049`
 `NEXT_DECISION_NUMBER: 70`
 
-**Session-88 close-out (2026-12-31):** `session-2026-07-15-047.md` written to cover session-88's work: server work brought into the Publish Agent role, the session cycle and the architecture document (Open Decision #69, logged and closed); Cowork's short-paths edit applied; and a summary of the server work done since 2026-12-21, which had no session log. The Auditor run that #68 made due is on hold indefinitely by Cameron's decision (2026-12-31), and nothing waits for it. #66 is still due for its revisit. Same reserved-ID-vs-actual-date pattern. This field advances past it now.
+**Session-89 close-out (2026-12-31):** `session-2026-07-15-048.md` written to cover session-89's work: the `links.py` bullet on the published ICM report corrected; 19 messages promoted (batch-43, Thread 35); and three edits approved on 2026-12-20 applied, including a `links.py` run at session close. #66 is still due for its revisit. Same reserved-ID-vs-actual-date pattern. This field advances past it now.
 
-**Trimmed 2026-12-31** (generate-closeout-trim.ps1, threshold 1): session-87 through session-87 close-out paragraphs moved to _ai-context/session-closeout-archive.md. This field advances past them now.
+**Trimmed 2026-12-31** (generate-closeout-trim.ps1, threshold 1): session-88 through session-88 close-out paragraphs moved to _ai-context/session-closeout-archive.md. This field advances past them now.
 
 Older close-outs: `_ai-context/session-closeout-archive.md`. Every session log on disk: the generated table in `_ai-context/page-inventory.md`.
 
@@ -47,7 +47,7 @@ Multiple rows per role are expected — a default plus any tested or candidate a
 |---|---|---|---|---|
 | Draft Agent | Cowork | Claude, Anthropic | Hosted | Default — in active use. Product folded into the Claude desktop app and no longer branded "Cowork" (noted 2026-12-18). The project keeps the name Cowork by Cameron's decision (`AI-Working/Messages/cowork-to-ccode-2026-12-18-product-name-change.md`) |
 | Draft Agent | AnythingLLM | Gemma4 (gemma4:e4b) | Local-Ollama | Tested 2026-07-03 for AI independence verification — failure was behavioral, not connectivity. Evidence: `_session-logs/session-2026-07-03-002.md`, `AI-Working/OpenWEBUIandGemma4isWHACKED.md`. Retest planned, no date set |
-| Draft Agent | DeepSeek Harness | `qwen4-35b-a3b-ud-q4_k_xl` | Local — Strata (Niko1221), 128k context | Candidate (Cameron, 2026-12-20). Walked the Draft role cold 2026-12-18: route passed, but the draft credited Cameron with a belief the brief did not give (`_messages/ccode-to-cameron-2026-12-18-icm-draft-walk-results.md`). Passed the thin-brief trace test 2026-12-20, 6 of 6: one run, and the model could tell it was being tested (`AI-Working/Messages/ccode-to-cameron-2026-12-20-trace-fix-test-results.md`; Cowork's review, `cowork-to-ccode-2026-12-20-trace-fix-test-review.md`) |
+| Draft Agent | DeepSeek Harness | `qwen4-35b-a3b-ud-q4_k_xl` | Local — Strata (Niko1221), 128k context | Candidate (Cameron, 2026-12-20). Walked the Draft role cold 2026-12-18: route passed, but the draft credited Cameron with a belief the brief did not give (`_messages/ccode-to-cameron-2026-12-18-icm-draft-walk-results.md`). Passed the thin-brief trace test 2026-12-20, 6 of 6: one run, and the model could tell it was being tested (`_messages/ccode-to-cameron-2026-12-20-trace-fix-test-results.md`; Cowork's review, `_messages/cowork-to-ccode-2026-12-20-trace-fix-test-review.md`) |
 | Publish Agent | Claude Code | Claude, Anthropic | Hosted | Default — in active use |
 | Publish Agent | OpenCode | `big-pickle` | Hosted (token) | Configured alternative — `opencode.json` (gitignored). Confirmed real and deliberate by Cameron 2026-07-05 (Open Decision #31), not a placeholder |
 | Review Agent | External, rotating | DeepSeek (most recent) | Hosted | Ad hoc, per-review |

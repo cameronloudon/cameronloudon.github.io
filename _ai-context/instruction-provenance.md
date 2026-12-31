@@ -165,6 +165,24 @@ Not re-tested: the second case (reading a live session's own JSONL). If a future
 
 ---
 
+## Entries added 2026-12-31 — short paths and the link checker
+
+## Entry — `session/02-draft-content.md`, short `_ai-context/` paths
+
+**The clause:** "**Paths:** paths starting `_ai-context/` are inside `C:\Users\camer\Documents\AI\AI-Prod\`. Expand them to the full path whenever you read a file." Three lines of that file that held full paths now use the short form.
+
+**Why the full paths existed:** Claude Code asked for them on 2026-12-18, after a past model invented a folder name.
+
+**Why they changed:** Cameron asked on 2026-12-20 for ICM's link checker, `links.py`, to work unmodified. Testing showed that a full path always points at `AI-Prod`, whichever copy is being checked, so it hid missing files. The local model had also opened the templates by short path in both Draft tests. The full mirror path is still stated once in the file, for a tool working from another folder. Applied 2026-12-31 (PR #113).
+
+**Records:** `_messages/cowork-to-ccode-2026-12-20-links-py-short-paths-discussion.md`, `_messages/ccode-to-cowork-2026-12-20-links-py-short-paths-agreed.md`.
+
+## Entry — `session/03-close.md`, the `links.py` step
+
+**Justifying record:** agreed by both agents and approved by Cameron on 2026-12-20 (same two messages). It was left out of the 2026-12-31 server batch by mistake, and added later the same day in session-89.
+
+---
+
 ## Appendix — Instruction File Index as of 2026-12-18
 
 Moved verbatim from `PROJECT_STATE.md` when `_ai-context/CONTEXT.md` replaced it. The "Notes" column is the history of each file; it is no longer maintained here. Kept for the record.
